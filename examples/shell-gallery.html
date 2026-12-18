@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="en" class="shell32" data-win-theme="server-2003" data-win-pixels>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Widget Explorer · Shell32.js</title>
+  <link rel="icon" href="../src/win-icons.svg#computer" type="image/svg+xml">
+  <link rel="stylesheet" href="../src/shell32.css">
+  <link rel="stylesheet" href="../src/shell32-desktop.css">
+  <link rel="stylesheet" href="./shell-gallery.css">
+  <script type="module" src="./shell-gallery.js"></script>
+</head>
+<body>
+<div class="win-desktop" aria-label="Desktop"></div>
+<main class="win-window win-resizable" data-win-draggable>
+  <header class="win-caption" tabindex="0" data-win-drag-handle>
+    <button class="win-system-button" data-win-system-button aria-label="Window menu" aria-haspopup="menu" aria-expanded="false" aria-controls="system"><i class="win-computer"></i></button>
+    <div class="win-system-menu" id="system" data-win-system-menu role="menu" tabindex="-1" hidden></div>
+    <span class="win-title">Widget Explorer</span>
+    <div class="win-window-controls">
+      <button class="win-minimize" id="min" aria-label="Minimize"></button>
+      <button class="win-maximize" id="max" aria-label="Maximize"></button>
+      <button class="win-close" aria-label="Close"></button>
+    </div>
+  </header>
+  <nav class="win-menu-bar" aria-label="Main">
+    <details><summary><u>F</u>ile</summary><div class="items">
+      <button data-about><span><u>A</u>bout Widget Explorer...</span></button><hr>
+      <button id="exit"><span><u>C</u>lose</span></button>
+    </div></details>
+    <details><summary><u>V</u>iew</summary><div class="items">
+      <button id="folders" aria-pressed="true"><span><u>F</u>olders</span></button>
+      <button id="pixels" aria-pressed="true"><span><u>P</u>ixel rendering</span></button>
+      <button disabled><span>Full <u>s</u>creen</span></button>
+      <div role="separator" class="view-only" hidden></div>
+      <details class="view-only" hidden><summary><span>Folder <u>V</u>iew</span></summary><div class="items" id="folder-views"></div></details>
+    </div></details>
+    <details><summary><u>H</u>elp</summary><div class="items">
+      <a id="references" href="./reference-gallery.html"><span><u>D</u>isplay Properties...</span></a>
+      <button data-about><span><u>A</u>bout Shell32.js...</span></button>
+    </div></details>
+  </nav>
+  <div class="win-toolbar">
+    <button class="win-button" id="toggle" aria-pressed="true"><i class="win-folder"></i> Folders</button><hr>
+    <button class="win-button" data-about><i class="win-computer"></i> About</button>
+    <label for="theme">Scheme</label>
+    <div class="win-combo"><select id="theme">
+      <option value="server-2003">Windows Server 2003</option>
+      <option value="xp-classic">Windows XP Classic</option><option value="98">Windows 98 SE</option>
+      <option value="me">Windows Me</option><option value="nt">Windows NT 4.0</option>
+    </select></div>
+  </div>
+  <div class="workspace">
+    <aside class="win-tree">
+      <details open><summary><i class="win-computer"></i>Desktop</summary>
+        <details open><summary><i class="win-folder"></i>UI Kit</summary>
+          <button data-win-open="controls"><i class="win-folder"></i><span>Controls</span></button>
+          <button data-win-open="files"><i class="win-folder"></i><span>List view</span></button>
+          <button data-win-open="windows"><i class="win-folder"></i><span>Windows</span></button>
+        </details>
+      </details>
+    </aside>
+    <div class="views">
+      <section data-win-page="controls" data-win-type="desktop">
+        <div role="tablist" aria-label="Control examples" class="win-tab-list">
+          <button class="win-tab" role="tab" id="basic" aria-controls="general" aria-selected="true">General</button>
+          <button class="win-tab" role="tab" id="editing" aria-controls="text">Text and lists</button>
+        </div>
+        <div class="win-tab-panel" role="tabpanel" id="general" aria-labelledby="basic">
+          <div class="columns">
+            <fieldset class="win-group"><legend>Display</legend>
+              <label class="win-check"><input type="checkbox" checked><span>Show icons</span></label>
+              <label class="win-check"><input type="checkbox"><span>Single-click to open</span></label>
+              <label class="win-check"><input type="checkbox" disabled checked><span>Use system colors</span></label>
+            </fieldset>
+            <fieldset class="win-group"><legend>Icon size</legend>
+              <label class="win-check"><input type="radio" name="size"><span>Small</span></label>
+              <label class="win-check"><input type="radio" name="size" checked><span>Medium</span></label>
+              <label class="win-check"><input type="radio" name="size"><span>Large</span></label>
+            </fieldset>
+          </div>
+          <fieldset class="win-group"><legend>Progress</legend>
+            <div class="line"><input class="win-range" type="range" style="--steps:20" aria-label="Progress" value="65" step="5"><output>65%</output></div>
+            <div class="win-progress"><progress aria-label="Completion" max="100" value="65"></progress></div>
+          </fieldset>
+          <div class="actions"><button class="win-button win-default" data-about><span class="win-label">Dialog...</span></button><button class="win-button" id="reset"><span class="win-label">Reset</span></button><button class="win-button" disabled><span class="win-label">Apply</span></button></div>
+        </div>
+        <div class="win-tab-panel" role="tabpanel" id="text" aria-labelledby="editing" hidden>
+          <label>Name<input class="win-edit" value="My Documents"></label>
+          <div class="columns">
+            <label>Folders<select class="win-list" size="5"><option selected>Desktop</option><option>Favorites</option><option>My Documents</option><option>Pictures</option><option>Templates</option><option>Work</option></select></label>
+            <label>Notes<textarea class="win-edit" rows="4">Welcome to Widget Explorer.</textarea></label>
+          </div>
+          <label>Location<input class="win-edit" disabled value="Desktop"></label>
+        </div>
+      </section>
+      <section data-win-page="files" data-win-type="window" class="win-report" data-win-selectable="multiple" hidden>
+        <table aria-label="UI kit files"><thead><tr><th>Name</th><th>Type</th><th>Location</th></tr></thead><tbody></tbody></table>
+      </section>
+      <section data-win-page="windows" data-win-type="dialog" hidden>
+        <div class="win-window" data-win-inactive><div class="win-caption">Inactive window</div></div>
+        <div class="win-window win-resizable" data-win-draggable><div class="win-caption" tabindex="0" data-win-drag-handle>Active window</div>
+          <div class="actions"><button class="win-button" data-about>Open dialog...</button></div>
+          <div class="win-status win-grip"><span>Ready</span></div>
+        </div>
+      </section>
+    </div>
+  </div>
+  <footer class="win-status win-grip"><span id="status" aria-live="polite">Controls</span><span>Shell32.js</span></footer>
+</main>
+<dialog class="win-window" aria-labelledby="title">
+  <div class="win-caption">
+    <span class="win-title" id="title">About Widget Explorer</span>
+    <div class="win-window-controls"><button class="win-close" aria-label="Close"></button></div>
+  </div>
+  <p><i class="win-info" aria-hidden="true"></i>Shell32.js<br>Classic Windows controls for the web</p>
+  <form method="dialog"><button class="win-button win-default" autofocus><span class="win-label">OK</span></button></form>
+</dialog>
+<div class="win-taskbar">
+  <button class="win-button win-start" id="start"><i aria-hidden="true"></i>Start</button>
+  <button class="win-button" id="task" aria-pressed="true"><i class="win-computer"></i> Widget Explorer</button>
+  <time class="win-tray" tabindex="0"></time>
+</div>
+</body>
+</html>

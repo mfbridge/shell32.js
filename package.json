@@ -1,0 +1,23 @@
+{
+  "name": "shell32.js",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "start": "node tools/serve.mjs",
+    "build": "node tools/build.mjs",
+    "check": "node tools/build.mjs --check",
+    "fonts": "node tools/build-grid.mjs",
+    "test": "npm run check && node tests/check-gallery.mjs"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.66.0",
+    "@xmldom/xmldom": "0.9.12",
+    "esbuild-wasm": "0.28.2",
+    "opentype.js": "2.0.2",
+    "pngjs": "7.0.0",
+    "wawoff2": "2.0.1"
+  }
+}

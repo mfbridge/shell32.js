@@ -1,0 +1,47 @@
+.shell32 ::-webkit-scrollbar,
+.shell32::-webkit-scrollbar { width:16px; height:16px }
+.shell32 ::-webkit-scrollbar-track,
+.shell32::-webkit-scrollbar-track {
+  background:var(--win-checker);
+  background-position:var(--win-track-phase,0px) 0;
+}
+.shell32 ::-webkit-scrollbar-thumb,
+.shell32::-webkit-scrollbar-thumb {
+  min-height:8px; min-width:8px;
+}
+.shell32 ::-webkit-scrollbar-thumb,
+.shell32 ::-webkit-scrollbar-button,
+.shell32::-webkit-scrollbar-thumb,
+.shell32::-webkit-scrollbar-button {
+  background-color:var(--face); box-shadow:var(--win-frame);
+}
+.shell32 ::-webkit-scrollbar-button:single-button,
+.shell32::-webkit-scrollbar-button:single-button {
+  display:block; width:16px; height:16px;
+  background-image:url("./win-icons.svg#up");
+  background-position:center; background-size:16px 16px; background-repeat:no-repeat;
+}
+.shell32 [data-win-short-thumb]::-webkit-scrollbar-thumb:vertical {
+  background:var(--win-row-thumb) center var(--win-row-position) no-repeat;
+  image-rendering:pixelated;
+  box-shadow:none;
+}
+.shell32 ::-webkit-scrollbar-button:vertical:increment,
+.shell32::-webkit-scrollbar-button:vertical:increment {
+  background-image:url("./win-icons.svg#down");
+}
+.shell32 ::-webkit-scrollbar-button:horizontal:decrement,
+.shell32::-webkit-scrollbar-button:horizontal:decrement {
+  background-image:url("./win-icons.svg#left");
+}
+.shell32 ::-webkit-scrollbar-button:horizontal:increment,
+.shell32::-webkit-scrollbar-button:horizontal:increment {
+  background-image:url("./win-icons.svg#right");
+}
+.shell32 ::-webkit-scrollbar-button:active,
+.shell32::-webkit-scrollbar-button:active { box-shadow:var(--win-recess); background-position:1px 1px }
+.shell32 ::-webkit-scrollbar-corner,
+.shell32::-webkit-scrollbar-corner { background:var(--face) }
+@supports not selector(::-webkit-scrollbar) {
+  .shell32,.shell32 * { scrollbar-color:var(--shade) var(--face) }
+}

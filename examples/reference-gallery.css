@@ -1,0 +1,70 @@
+body {
+  margin:0; padding:12px; min-width:406px;
+  background:var(--win-desktop); width:fit-content; margin-inline:auto;
+}
+nav { display:flex; align-items:center; justify-content:space-between; gap:7px; margin-bottom:12px }
+nav.win-window { padding:6px 8px }
+nav .win-combo { width:145px }
+nav a { color:var(--selected) }
+p { color:white; max-width:404px; line-height:16px }
+#properties { position:relative; width:404px; height:448px }
+[data-win-theme=nt] #properties { width:406px }
+section { margin:8px 6px 6px }
+.win-tab-panel { box-sizing:border-box; height:360px }
+.win-tab { text-align:left; min-width:42px }
+.win-tab:last-child { width:53px }
+[data-win-theme=nt] .win-tab:last-child { width:50px }
+footer { display:flex; gap:6px; justify-content:end; margin:0 6px }
+.win-button { width:75px; height:23px; padding-inline:2px; white-space:nowrap }
+[data-win-theme=xp-classic] u { text-decoration:none }
+/* Dialog-unit positions from the original property sheets. The origin is the
+   outside of the 3px frame, shared by all tabs. */
+.at { position:absolute; margin:0; box-sizing:border-box }
+.embossed { color:var(--shade); text-shadow:1px 1px white }
+.embossed, .win-check.at > span { height:13px; overflow:hidden; padding-right:1px }
+.monitor {
+  width:184px; height:169px;
+  background:url(./reference-monitor.svg) no-repeat;
+}
+.monitor::before { content:""; position:absolute; inset:17px 16px 40px; background:var(--win-desktop) }
+.lcd { width:177px; height:159px; background:url(./reference-lcd.svg) no-repeat }
+.lcd::before { content:""; position:absolute; inset:15px 14px 32px 11px; background:var(--win-desktop) }
+.paper-list { overflow-y:scroll; white-space:nowrap }
+.paper-list > div { display:flex; align-items:center; gap:0; padding-left:2px; height:17px }
+.paper-list i { align-self:flex-start }
+.paper-list:not(.patterns) span { padding-inline:2px }
+.paper-list:not(.patterns) span.selected { padding-right:6px }
+[data-win-theme="server-2003"] .paper-list > div { padding-left:4px }
+.paper-list .selected { display:block; padding:2px; color:white; background:var(--selected) }
+.paper-list .focused { position:relative; isolation:isolate }
+.patterns > div { height:13px; padding:0 }
+.patterns span { padding-inline:2px }
+[data-win-theme="98"] .paper-list { --win-track-phase:1px }
+[data-win-theme=nt] .paper-list { --win-track-phase:1px }
+.patterns .selected { padding-block:0; width:100% }
+.patterns .focused { line-height:13px }
+.none { width:16px; height:16px; background:url(../src/win-icons.svg#none) center / contain no-repeat }
+[data-win-theme=me] .none { background-image:url(../src/win-icons.svg#none-warm) }
+[data-win-theme="server-2003"] .none { background-image:url(../src/win-icons.svg#xp-none) }
+[data-win-theme=me] .paper-list > div:nth-child(5) .paper { background-image:url(../src/win-icons.svg#brush) }
+.paper { width:16px; height:16px; background:url(../src/win-icons.svg#picture) center / contain no-repeat }
+[data-win-theme="server-2003"] .paper { background-image:url(../src/win-icons.svg#xp-picture) }
+.preview {
+  background:var(--win-desktop); box-shadow:var(--sunken);
+}
+.preview .win-window { position:absolute; left:24px; top:33px; width:231px; height:113px }
+.preview .win-menu-bar { padding:1px 5px; gap:12px; min-height:17px; height:17px; margin-block:1px; border:0 }
+.preview .win-report { height:68px; overflow-y:scroll; font:bold 11px/13px var(--system-font); padding:2px }
+.preview .win-caption { min-height:18px; line-height:16px }
+.preview .win-report::-webkit-scrollbar-track { background:var(--face) }
+.preview .bin { position:absolute; right:22px; bottom:10px; width:32px; height:32px; background:url(../src/win-icons.svg#recycle) center / contain no-repeat }
+.color-well { padding:4px 10px 4px 5px; background:var(--face); box-shadow:var(--win-frame) }
+.color-well::before {
+  content:""; display:block; width:53px; height:11px; border:1px solid black;
+  background:var(--win-desktop);
+}
+.color-well::after {
+  content:""; position:absolute; right:3px; top:4px; width:8px; height:13px; border-left:1px solid var(--shade); box-shadow:inset 1px 0 white;
+  background:linear-gradient(black 0 0) 2px 5px / 5px 1px no-repeat,
+    linear-gradient(black 0 0) 3px 6px / 3px 1px no-repeat,linear-gradient(black 0 0) 4px 7px / 1px 1px no-repeat;
+}

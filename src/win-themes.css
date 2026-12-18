@@ -1,0 +1,127 @@
+/* Local Windows raster fonts are generally invisible to browsers. */
+@font-face {
+  font-family:"Classic UI Grid"; font-weight:400; font-display:swap;
+  src:url("./win-grid-regular.woff2") format("woff2"),local("MS Sans Serif");
+}
+@font-face {
+  font-family:"Classic UI Grid"; font-weight:700; font-display:swap;
+  src:url("./win-grid-bold.woff2") format("woff2"),local("MS Sans Serif Bold");
+}
+@font-face {
+  font-family:"Classic UI Modern"; font-weight:400; font-display:swap;
+  src:url("./win-modern-regular.woff2") format("woff2");
+}
+@font-face {
+  font-family:"Classic UI Modern"; font-weight:700; font-display:swap;
+  src:url("./win-modern-bold.woff2") format("woff2");
+}
+/* Classic Windows-inspired browser chrome. Apply .shell32 to a shell root. */
+.shell32 {
+  color-scheme:light;
+  cursor:default;
+  --win-dialog-font:"Classic UI Grid", "Microsoft Sans Serif", Arial, sans-serif;
+  --system-font:var(--win-dialog-font);
+  --face:#c0c0c0;
+  --light:#fff;
+  --shade:#808080;
+  --dark:#000;
+  --selected:#000080;
+  --win-edge:#dfdfdf;
+  --win-text:#000;
+  --win-caption-text:#fff;
+  --win-caption-start:#000080;
+  --win-caption-end:#1084d0;
+  --win-inactive-start:#808080;
+  --win-inactive-end:#b5b5b5;
+  --win-inactive-text:var(--face);
+  --win-desktop:#008080;
+  /* GDI draws the right and bottom edges last at each depth. */
+  --win-frame:inset -1px -1px var(--dark),inset 1px 1px var(--win-edge),inset -2px -2px var(--shade),inset 2px 2px var(--light);
+  --raised:inset -1px -1px var(--dark),inset 1px 1px var(--light),inset -2px -2px var(--shade),inset 2px 2px var(--win-edge);
+  --sunken:inset -1px -1px var(--light),inset 1px 1px var(--shade),inset -2px -2px var(--win-edge),inset 2px 2px var(--dark);
+  --win-recess:inset -1px -1px var(--light),inset 1px 1px var(--shade);
+  --win-dots:url("./win-icons.svg#dots") 0 0 / 16px 16px;
+  --win-checker:var(--win-dots) var(--face);
+  --win-well-border:url("./win-icons.svg#well-98");
+  --win-tick:url("./win-icons.svg#tick") 0 0 / 16px 16px no-repeat;
+  --win-radio:url("./win-icons.svg#radio");
+  --win-thumb:url("./win-icons.svg#thumb");
+  --win-folder-icon:url("./win-icons.svg#folder");
+  --win-open-icon:url("./win-icons.svg#folder-open");
+  --win-document-icon:url("./win-icons.svg#document");
+  --win-computer-icon:url("./win-icons.svg#computer");
+  --win-info-icon:url("./win-icons.svg#info");
+  --win-menu-bar:var(--face);
+  --win-heading-padding:5px;
+  --win-heading-width:calc-size(max-content,round(up,size + 13px,4px) - 12px);
+  --win-command-indent:21px;
+  --win-caption-pairs:1;
+  --win-caption-cut:0px;
+  font:11px/13px var(--system-font);
+  font-kerning:none; font-variant-ligatures:none;
+}
+.shell32 :where(label,legend,output,.win-label,.win-caption,.win-toolbar,.win-status,.win-taskbar,.win-tree,.win-report th) {
+  user-select:none;
+}
+.shell32 :where(.win-edit:enabled,textarea:enabled,[contenteditable]:not([contenteditable=false])) {
+  cursor:text; user-select:text;
+}
+.shell32 :where(.win-edit:disabled) { cursor:default }
+/* A fixed theme takes priority over a .win-theme picker inside the shell. */
+.shell32:is([data-win-theme=me],[data-win-theme=xp-classic],[data-win-theme="server-2003"]),
+.shell32:where(:not([data-win-theme]):has(select.win-theme > option:is([value=me],[value=xp-classic],[value=server-2003]):checked)) {
+  --face:#d4d0c8;
+  --win-well-border:url("./win-icons.svg#well-warm");
+  --win-radio:url("./win-icons.svg#radio-warm");
+  --win-thumb:url("./win-icons.svg#thumb-warm");
+  --shade:#808080;
+  --dark:#404040;
+  --win-edge:#d4d0c8;
+  --selected:#0a246a;
+  --win-caption-start:#0a246a;
+  --win-caption-end:#a6caf0;
+  --win-inactive-start:#808080;
+  --win-inactive-end:#c0c0c0;
+  --win-desktop:#3a6ea5;
+}
+.shell32:is([data-win-theme=xp-classic],[data-win-theme="server-2003"]),
+.shell32:where(:not([data-win-theme]):has(select.win-theme > option:is([value=xp-classic],[value=server-2003]):checked)) {
+  --win-folder-icon:url("./win-icons.svg#xp-folder");
+  --win-open-icon:url("./win-icons.svg#xp-folder-open");
+  --win-document-icon:url("./win-icons.svg#xp-document");
+  --win-computer-icon:url("./win-icons.svg#xp-computer");
+  --win-info-icon:url("./win-icons.svg#xp-info");
+  --win-heading-padding:7px;
+  --win-heading-width:auto;
+  --win-command-indent:17px;
+  --win-caption-pairs:0;
+  --system-font:Tahoma, "Microsoft Sans Serif", Arial, sans-serif;
+}
+.shell32[data-win-pixels]:is([data-win-theme=xp-classic],[data-win-theme="server-2003"]),
+.shell32[data-win-pixels]:where(:not([data-win-theme]):has(select.win-theme > option:is([value=xp-classic],[value=server-2003]):checked)) {
+  --system-font:"Classic UI Modern", Tahoma, "Microsoft Sans Serif", Arial, sans-serif;
+}
+/* Older property sheets on XP and Server use dialog units and a different
+   face from the caption, menu bar and shell views. */
+.shell32[data-win-pixels] :where(.win-dialog,dialog.win-window) {
+  font:11px/13px var(--win-dialog-font);
+}
+.shell32[data-win-theme=xp-classic],
+.shell32:where(:not([data-win-theme]):has(select.win-theme > option:is([value=xp-classic]):checked)) {
+  --win-menu-bar:#ece9d8;
+}
+.shell32[data-win-theme=nt],
+.shell32:where(:not([data-win-theme]):has(select.win-theme > option:is([value=nt]):checked)) {
+  --win-heading-width:auto;
+  --win-computer-icon:url("./win-icons.svg#nt-computer");
+  --dark:#000;
+  --win-edge:var(--face);
+  --win-well-border:url("./win-icons.svg#well-nt");
+  --win-radio:url("./win-icons.svg#radio-nt");
+  --win-thumb:url("./win-icons.svg#thumb-nt");
+  --win-caption-end:var(--win-caption-start);
+  --win-inactive-end:var(--win-inactive-start);
+}
+
+.shell32[data-win-theme=me],
+.shell32:where(:not([data-win-theme]):has(select.win-theme > option:is([value=me]):checked)) { --win-computer-icon:url("./win-icons.svg#me-computer") }

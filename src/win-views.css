@@ -1,0 +1,145 @@
+.shell32 :where(.win-edit,.win-list,.win-tree,.win-report) {
+  box-sizing:border-box; min-width:0; padding:4px; border:0; border-radius:0;
+  font:inherit; color:var(--win-text); background:var(--win-field,var(--light)); box-shadow:var(--sunken);
+}
+/* Reserve a true two-pixel border outside native options, headers and scrollbars. */
+.shell32 :where(.win-list,.win-report,.win-tree,textarea.win-edit) {
+  border:2px solid transparent; border-image:var(--win-well-border) 2;
+  background:var(--win-field,var(--light)); padding:0; box-shadow:none;
+}
+.shell32 :where(textarea.win-edit) { padding:2px }
+.shell32 :where(.win-list option) { padding:0 2px }
+.shell32 :where(.win-edit:disabled,.win-list:disabled) { --win-field:var(--face); color:var(--shade); opacity:1 }
+.shell32 :where(.win-edit:focus-visible,.win-list:focus-visible) { outline:1px dotted var(--selected); outline-offset:-3px }
+.shell32 :where(.win-tree,.win-report) { overflow:auto; white-space:nowrap }
+.shell32 :where(.win-tree) { --tree-step:19px; --tree-row:16px; padding:0 3px }
+.shell32 :where(.win-tree summary,.win-tree button) {
+  display:flex; align-items:center; gap:2px; height:var(--tree-row); cursor:default;
+}
+.shell32 :where(.win-tree summary) { list-style:none; position:relative }
+.shell32 :where(.win-tree summary)::after {
+  content:""; position:absolute; left:9px; top:calc(var(--tree-row) / 2); width:6px; border-top:1px dotted var(--shade);
+}
+.shell32 :where(.win-tree summary)::-webkit-details-marker { display:none }
+.shell32 :where(.win-tree summary)::before {
+  content:""; box-sizing:border-box; position:relative; z-index:1; margin-right:4px; flex:none;
+  width:9px; height:9px; border:1px solid var(--shade);
+  background:linear-gradient(currentColor 0 0) center / 5px 1px no-repeat,
+    linear-gradient(currentColor 0 0) center / 1px 5px no-repeat var(--light);
+}
+.shell32 :where(.win-tree details[open] > summary)::before { background-size:5px 1px,0 0 }
+.shell32 :where(.win-tree details > :not(summary)) {
+  position:relative; margin-left:var(--tree-step);
+}
+/* Continue the parent stem through siblings and stop at the last branch. */
+.shell32 :where(.win-tree details > :not(summary))::before {
+  content:""; position:absolute; left:calc(4px - var(--tree-step));
+  top:calc(var(--tree-row) / -2); bottom:0; border-left:1px dotted var(--shade);
+}
+.shell32 :where(.win-tree details > :last-child:not(summary))::before {
+  height:var(--tree-row);
+}
+.shell32 :where(.win-tree details > :not(summary))::after {
+  content:""; position:absolute; left:calc(4px - var(--tree-step));
+  top:calc(var(--tree-row) / 2); width:calc(var(--tree-step) - 4px); border-top:1px dotted var(--shade);
+}
+.shell32 :where(.win-tree button) {
+  border:0; padding:0 0 0 15px; color:inherit; background:transparent; font:inherit;
+}
+.shell32 :where(.win-tree details > button)::after { width:calc(var(--tree-step) + 11px) }
+.shell32 :where(.win-tree button span) { padding:1px 2px }
+.shell32 :where(.win-tree button:focus-visible:has(span)) { outline:0 }
+.shell32 :where(.win-tree button:focus-visible span) { outline:1px dotted currentColor; outline-offset:-1px }
+.shell32 :where(.win-tree button[aria-current=page] span,.win-list option:checked) {
+  color:white; background:var(--selected);
+}
+.shell32 :where(.win-tree:not(:focus-within) button[aria-current=page] span) {
+  color:var(--win-text); background:var(--face);
+}
+.shell32 :where(.win-report table) { border-spacing:0; width:100%; text-align:left }
+.shell32 :where(.win-report th) {
+  position:sticky; z-index:1; top:0; height:17px; padding:0 5px; background:var(--face); box-shadow:var(--raised); font-weight:normal;
+}
+.shell32 :where(.win-report td) { height:17px; padding:0 5px }
+.shell32 :where(.win-report [role=grid] tbody tr) {
+  position:relative; cursor:default; user-select:none;
+}
+.shell32 :where(.win-report [role=grid] tr[aria-selected=true],.win-list:not(:focus) option:checked) {
+  color:var(--win-text); background:var(--face);
+}
+.shell32 :where(.win-report [role=grid]:is(:focus-within,:has([data-win-context])) tr[aria-selected=true],
+  .win-tree button:is([data-win-context],:has([data-win-context])) span) {
+  color:var(--light); background:var(--selected);
+}
+.shell32 :where(.win-report [role=grid] tr:focus) { outline:1px dotted currentColor; outline-offset:-1px }
+.shell32 :where(.win-report [role=grid] tr[aria-disabled=true]) { color:var(--shade) }
+.shell32 :where(.win-toolbar,.win-status,.win-taskbar) {
+  display:flex; align-items:center; gap:3px; padding:3px; background:var(--face); color:var(--win-text);
+  box-shadow:inset 0 1px var(--light);
+}
+.shell32 :where(.win-toolbar .win-button) { padding:2px 5px; min-height:22px }
+.shell32 :where(.win-toolbar .win-button:not(:hover,:active,[aria-pressed=true]),.win-toolbar .win-button:disabled) { box-shadow:none }
+.shell32 :where(.win-button:disabled :is(.win-computer,.win-folder,.win-folder-open,.win-document,.win-info)) {
+  filter:brightness(0) invert(50%) drop-shadow(1px 1px var(--light));
+}
+.shell32 :where(.win-toolbar hr,.win-toolbar [role=separator]) {
+  box-sizing:border-box; flex:none; width:2px; height:18px; padding:0; margin:0 3px;
+  border:0; border-left:1px solid var(--shade); border-right:1px solid var(--light);
+}
+.shell32 :where(.win-status > *,.win-tray) {
+  padding:2px 6px; box-shadow:var(--win-recess);
+}
+.shell32 :where(.win-status) { padding:2px 1px 0; gap:2px }
+.shell32 :where(.win-status > *) {
+  min-width:0; padding:2px 3px; line-height:14px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;
+}
+.shell32 :where(.win-status > :first-child) { flex:1 }
+.shell32 :where(.win-taskbar) {
+  box-sizing:border-box; border-top:1px solid var(--win-edge);
+  min-height:28px; padding:3px 2px 2px; gap:3px;
+}
+.shell32 :where(.win-taskbar .win-button) {
+  min-height:22px; padding:2px 5px; text-align:left;
+}
+.shell32 :where(.win-taskbar .win-button[aria-pressed=true],.win-toolbar .win-button[aria-pressed=true]) {
+  background:var(--win-checker); box-shadow:var(--sunken);
+}
+.shell32 :where(.win-taskbar .win-button[aria-pressed=true]) { font-weight:bold }
+.shell32 :where(.win-toolbar .win-button:active:enabled,.win-taskbar .win-button:active:enabled) {
+  padding:3px 4px 1px 6px; box-shadow:var(--sunken); background:var(--face);
+}
+.shell32 :where(.win-status.win-grip) { padding-right:0 }
+.shell32 :where(.win-status.win-grip > :last-child) { position:relative; padding-right:20px }
+.shell32 :where(.win-status.win-grip > :last-child)::after {
+  /* The 12px drawing also clears one pixel of the pane bevel on each side. */
+  content:""; position:absolute; right:0; bottom:0; width:13px; height:13px;
+  background:url("./win-icons.svg#grip") left top / 16px 16px no-repeat var(--face);
+}
+.shell32 :where([data-win-maximized] > .win-status.win-grip > :last-child)::after { display:none }
+.shell32 :where(.win-tray) {
+  box-sizing:border-box; margin-left:auto; min-height:22px; padding:2px 6px;
+  display:flex; align-items:center; gap:3px; white-space:nowrap;
+}
+.shell32 :where(time.win-tray) {
+  min-width:64px; justify-content:center; font-variant-numeric:tabular-nums;
+}
+
+/* Fragment-addressed SVG drawings stay inside the icon cell. */
+.shell32 :where(.win-folder,.win-folder-open,.win-document,.win-computer,.win-info) {
+  display:inline-block; width:16px; height:16px; flex:none;
+  background:var(--win-icon-image) center / contain no-repeat; vertical-align:middle; pointer-events:none;
+}
+.shell32 :where(.win-folder) { --win-icon-image:var(--win-folder-icon) }
+.shell32 :where(.win-folder-open,.win-tree [aria-current=page] .win-folder) { --win-icon-image:var(--win-open-icon) }
+.shell32 :where(.win-document) { --win-icon-image:var(--win-document-icon) }
+.shell32 :where(.win-computer) { --win-icon-image:var(--win-computer-icon) }
+.shell32 :where(.win-report td > :is(.win-folder,.win-folder-open,.win-document,.win-computer)) { margin-right:3px }
+.shell32 :where(.win-button:has(> :is(.win-folder,.win-folder-open,.win-computer,.win-document))) {
+  display:inline-flex; align-items:center; justify-content:center; gap:4px;
+}
+.shell32 :where(.win-taskbar .win-button:has(> :is(.win-folder,.win-folder-open,.win-computer,.win-document))) {
+  justify-content:flex-start;
+}
+.shell32 :where(.win-info) {
+  width:32px; height:32px; --win-icon-image:var(--win-info-icon); font-size:0;
+}

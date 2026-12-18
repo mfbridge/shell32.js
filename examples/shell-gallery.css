@@ -1,0 +1,86 @@
+body { margin:0; background:var(--win-desktop); padding:clamp(6px,10vh,100px) 5px 50px; padding-top:round(nearest,clamp(6px,10vh,100px),1px) }
+main {
+  width:min(740px,100%); margin:auto; display:flex; flex-direction:column;
+  container-type:inline-size; --win-bottom-inset:28px;
+}
+main:not([data-win-maximized]) { margin-left:max(0px,round(down,50% - 370px,1px)) }
+body:has(main[data-win-sized]) { padding-block:0 }
+main[data-win-sized]:not([data-win-maximized]) {
+  margin:0; min-width:min(300px,100%); max-width:100%;
+  min-height:min(210px,100dvh - 28px); max-height:calc(100dvh - 28px);
+}
+main[data-win-maximized] { position:fixed; inset:0 0 28px; width:auto; padding:0; box-shadow:none }
+.win-toolbar label { margin-left:auto }
+.win-toolbar { flex-wrap:wrap; padding:2px 3px; gap:4px }
+.win-combo { align-self:flex-start; width:165px; max-width:100% }
+.workspace { display:flex; gap:4px; padding:2px 1px; flex:1; min-height:0; overflow:auto }
+.win-tree { flex:0 0 148px }
+.views { flex:1; min-width:0; min-height:246px }
+[data-win-page=controls]:not([hidden]) { display:flex; flex-direction:column; min-height:246px }
+.win-tab-panel { padding:10px; flex:1 }
+.win-tab-panel:not([hidden]) { display:flex; flex-direction:column; gap:8px }
+.columns { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:8px }
+.win-group { padding:5px 8px 8px; margin:0 }
+.win-check { line-height:17px }
+.line,.actions { display:flex; align-items:center; gap:6px; justify-content:end }
+.actions { margin-top:auto }
+.win-range { flex:1; min-width:0 }
+output { width:29px; text-align:right }
+.win-progress { margin:8px 0 0 }
+.actions button,form button { min-width:75px }
+.win-list,.win-edit { display:block; width:100%; margin:4px 0 0 }
+.columns > label { display:flex; flex-direction:column }
+textarea.win-edit { flex:1; min-height:80px; resize:vertical }
+.win-report { height:246px; container-type:inline-size }
+/* Round each fixed column once and let the last visible one fill the remainder. */
+.win-report table { table-layout:fixed; min-width:340px }
+.win-report :is(th,td) { box-sizing:border-box; overflow:hidden; text-overflow:ellipsis }
+.win-report:not(.hide-type.hide-location) th:first-child { width:max(90px,round(nearest,25cqw,1px)) }
+.win-report:not(.hide-location) th:nth-child(2) { width:max(94px,round(nearest,27cqw,1px)) }
+.win-report.hide-type :is(th,td):nth-child(2),.win-report.hide-location :is(th,td):nth-child(3) { display:none }
+.win-report:is(.hide-type,.hide-location) table { min-width:0 }
+@container (min-width:601px) {
+  main:is([data-win-maximized],[data-win-sized]) [data-win-page=controls],
+  main:is([data-win-maximized],[data-win-sized]) .win-report { height:100% }
+  main:is([data-win-maximized],[data-win-sized]) .win-report { max-width:none; width:100% }
+  main:is([data-win-maximized],[data-win-sized]) .views:has(.win-report:not([hidden])) { min-height:0 }
+}
+[data-win-page=windows] { padding-top:32px }
+[data-win-page=windows] .win-window { min-height:115px; width:90% }
+[data-win-page=windows] .win-window + .win-window { margin:-60px 0 0 auto }
+[data-win-page=windows] .win-resizable {
+  display:flex; flex-direction:column; min-width:min(175px,100%); max-width:100%;
+}
+[data-win-page=windows] .actions { flex:1; padding:8px 24px }
+dialog[aria-labelledby=title] { width:min(310px,90vw) }
+main[data-win-inactive] .views .win-caption {
+  --win-caption-start:var(--win-inactive-start); --win-caption-end:var(--win-inactive-end);
+  color:var(--win-inactive-text);
+}
+dialog p { display:flex; gap:16px; align-items:center; margin:20px }
+dialog[aria-labelledby=title] form { text-align:center; margin:12px }
+@supports (margin:round(up,1px,1px)) {
+  dialog[aria-labelledby=title] { margin-left:max(0px,round(down,50% - min(155px,45vw),1px)) }
+  dialog[aria-labelledby=title] form { text-align:left }
+  dialog[aria-labelledby=title] form button { margin-left:max(0px,round(up,50% - 37.5px,1px)) }
+}
+.win-taskbar { position:fixed; bottom:0; inset-inline:0 }
+.win-toolbar[hidden],.win-status[hidden],.win-tray[hidden] { display:none }
+.gallery-properties { display:grid; gap:10px }
+.gallery-properties .description { white-space:pre-line; overflow-wrap:anywhere }
+#task { width:166px; max-width:calc(100% - 130px) }
+.shell32 .view-only[hidden] { display:none }
+@media (max-width:620px) {
+  body { padding-top:5px }
+}
+@container (max-width:600px) {
+  .workspace { flex-direction:column }
+  .win-tree { flex-basis:auto }
+  .win-tab-panel { padding:8px }
+  .win-toolbar label { display:none }
+  .win-toolbar .win-combo { margin-left:auto }
+  .columns { grid-template-columns:1fr; gap:6px }
+  .win-group { padding:6px }
+  .actions { flex-wrap:wrap }
+  .views { min-height:auto }
+}

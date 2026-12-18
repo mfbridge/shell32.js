@@ -1,0 +1,89 @@
+{
+  "98": "a71d872994000f5c957c1aad40f4e533139a8b77f1de52e1638d07e21c558821",
+  "nt": "206fd0d3af2650120f16ab0ad71314f6733ae27637a293b42ad2739abbeb786e",
+  "me": "148446cf18cfb79f94823e2118755a8352bdc4d47a8c6a14af0d910ca37ba2ba",
+  "xp-classic": "e0bd9b634415eedff98a94898b25f4003edb99b5b45d45ef45d8267989d2ca73",
+  "server-2003": "7bf6d7b9f93697c1a6de08160faf5bb2f2739da8ce9254a365864b6f50261acc",
+  "winnt40-filemanager": [
+    "e5b51de26e555380",
+    "c73bc9d0d2774681",
+    "e672dd0045e8defc",
+    "95404f85908f1c71"
+  ],
+  "index-filemanager": [
+    "39cce11244b97ae1",
+    "4c58cd0ec4efc93a",
+    "a44c46cbd86b30be",
+    "662b429fed84c823"
+  ],
+  "winme-filemanager": [
+    "70f24752bcd8d9cf",
+    "286c8525f9b0fce3",
+    "9107f71e07e2aee0",
+    "94bc036ba01a6d49"
+  ],
+  "server-filemanager": [
+    "2ffddc57653db4a9",
+    "2baae724c567f8bb",
+    "69fe87e7f24bbe2d",
+    "b1156c7473a93d0d"
+  ],
+  "index-notepad": [
+    "665655397c03477f",
+    "4c58cd0ec4efc93a",
+    "702509fdbabfae3c",
+    "71e705dd60da6d7c"
+  ],
+  "winme-notepad": [
+    "54a7aa26e9f097ab",
+    "286c8525f9b0fce3",
+    "342849c14cb99102",
+    "5ce51b926d4e0880"
+  ],
+  "index-search": [
+    "3b08fb26ef0abc67",
+    "4c58cd0ec4efc93a",
+    "ac8e2aace743ac34",
+    "cc9fc5951fc1a7c5"
+  ],
+  "server-search": [
+    "a5710c05e700f0c1",
+    "286c8525f9b0fce3",
+    "76b19b41c8eac4a4",
+    "33a10fc52d874037"
+  ],
+  "index-run": [
+    "e551c8acfc1d7a77",
+    "b86c36ecd0739a0b",
+    "7650cfd34407b1f2",
+    "e5fe477d37bd31b5"
+  ],
+  "index-full": [
+    "7a16e5afabda24ee",
+    "b5050988078691ea",
+    "1a4dcf841d11db17",
+    "8ee13f5f83230fdc"
+  ],
+  "server-full": [
+    "917a96d6ea010910",
+    "4827cd7daa587fd3",
+    "799679ddc8fdc550",
+    "f735d187272ed3a8"
+  ],
+  "nt-focus": "195e517de4c18fe84a5e5efd7150ea396336c1b3ddedf4fd4da86bf56f08eb91",
+  "grip": "1789fde8bf280886d890823daa728436e894593f2ef1da86e207e7f9e88cfc2e",
+  "info": "1a23ac93857aa98b8ab170de72e2247d30d30a8f593aa227923dbcc0235efc77",
+  "menu-nt": "8098abbdfa24edef",
+  "menu-98": "4e6c32110de71167",
+  "menu-me": "f47c71c1126e54f6",
+  "menu-server-2003": "5aa57de0e06eb979",
+  "folder-xp": "c9165f095155e53f",
+  "document-xp": "9856c277ffda9bf4",
+  "help": "010c949a2c50099e",
+  "httpadm": "f97a4d1f00dabf8f",
+  "Images": "a69c5f433ea3e1e6",
+  "logs": "398b3e84ecd9de93",
+  "mastersettings": "5695d3ce079db7cf",
+  "about.asp": "0d3e85edccc7b7b8",
+  "autoconfiglang.asp": "6a1ef81f5c27a18e"
+}

@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="184" height="169" viewBox="0 0 184 169" shape-rendering="crispEdges">
+  <defs>
+    <pattern id="lit" patternUnits="userSpaceOnUse" width="2" height="2">
+      <path fill="white" d="M1 0h1v1H1zM0 1h1v1H0z"/>
+    </pattern>
+    <pattern id="shade" patternUnits="userSpaceOnUse" width="2" height="2">
+      <path fill="gray" d="M0 0h1v1H0zM1 1h1v1H1z"/>
+    </pattern>
+  </defs>
+  <!-- Molded casing and dithered bevel. -->
+  <path fill="silver" d="M1 0h182v1h1v145H1z"/>
+  <path fill="white" d="M1 0h182v2H2v143H0V1h1z"/>
+  <path fill="url(#lit)" d="M2 2h180v2H4v140H2z"/>
+  <path fill="gray" d="M183 1h1v144h-1v1H1v-1h1v-1h180V2h1z"/>
+  <path fill="url(#shade)" d="M5 142h175v2H5z"/>
+  <path fill="url(#shade)" transform="translate(1)" d="M179 4h2v139h-2z"/>
+  <path fill="white" d="M2 2h1v1H2z"/>
+  <path fill="gray" d="M1 146h1v1H1zM181 143h1v1h-1z"/>
+  <path d="M2 146h181v-1h1v1h-1v1H2z"/>
+  <path fill="white" d="M14 15h156v116H14z"/>
+  <path fill="gray" d="M14 15h155v115H14z"/>
+  <path d="M15 16h153v113H15z"/>
+  <!-- Pivot, indicator, switch, and pedestal. -->
+  <path fill="silver" d="M48 147h88v4h-1v1h-1v1h-1v1h-1v1h-1v1H55v-1h-2v-2h-1v-1h-1v-1h-1v-2h-2zM56 156h72v7H56zM37 163h109v6H37z"/>
+  <path fill="gray" d="M48 147h1v2h-1zM51 147h84v4h-1v1h-1v1h-1v1h-1v1H53v-2h77v-1h1v-1h1v-1h1v-1H51zM56 156h1v7h-1zM59 156h68v7h-2v-5H59z"/>
+  <path fill="white" d="M49 149h2v2h1v1h1v2h-1v-1h-1v-1h-1v-1h-1zM57 158h2v5h-2z"/>
+  <path d="M135 147h1v4h-1v1h-1v1h-1v1h-1v1h-1v1H55v-1h76v-1h1v-1h1v-1h1v-1h1zM127 156h1v7h-1zM104 148h4v4h-4z"/>
+  <path fill="white" d="M105 149h3v3h-3zM111 149h1v3h-1z"/>
+  <path fill="lime" d="M105 149h2v2h-2z"/>
+  <path fill="silver" d="M111 148h11v1h-11z"/>
+  <path fill="gray" d="M121 149h1v3h-10v-1h9zM37 163h109v1H37zM36 164h1v4h-1zM146 164h1v4h-1zM37 168h109v1H37z"/>
+  <path fill="white" d="M37 164h109v1H38v3h-1z"/>
+</svg>

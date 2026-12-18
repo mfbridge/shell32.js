@@ -1,0 +1,197 @@
+.shell32 :where(.win-button.win-default) { border:1px solid var(--win-text); padding:1px 11px 3px }
+.shell32 :where(.win-button.win-default:active:enabled) { padding:2px 10px 2px 12px; box-shadow:inset 0 0 0 1px var(--shade) }
+.shell32 :where(.win-button.win-default:focus-visible) {
+  outline:1px dotted currentColor; outline-offset:-4px;
+}
+/* DrawFocusRect flips alternating pixels, even on highlighted list text. */
+@supports (mask-composite:exclude) {
+  :where(.shell32[data-win-pixels] .win-button,.shell32[data-win-pixels] .win-focus) {
+    position:relative;
+  }
+  .shell32[data-win-pixels] :where(.win-button:focus-visible,.win-focus,.win-report [role=grid] tr:focus) {
+    outline:0; isolation:isolate;
+  }
+  .shell32[data-win-pixels] :where(.win-button:focus-visible) { --focus-inset:4px }
+  .shell32[data-win-pixels] :where(.win-button.win-default:focus-visible) { --focus-inset:3px }
+  .shell32[data-win-pixels] :where(.win-button:focus-visible,.win-focus,
+    .win-report [role=grid] tr:focus > td:first-child)::after {
+    content:""; position:absolute; inset:var(--focus-inset,0); padding:1px;
+    pointer-events:none; background:var(--win-dots); mix-blend-mode:difference;
+    mask:linear-gradient(#fff 0 0) content-box,linear-gradient(#fff 0 0);
+    mask-composite:exclude;
+  }
+  .shell32[data-win-pixels] :where(.win-button:focus-visible)::after {
+    mix-blend-mode:normal; filter:brightness(0);
+  }
+}
+@media (forced-colors:active) {
+  .shell32[data-win-pixels] :where(.win-button:focus-visible,.win-report [role=grid] tr:focus) {
+    outline:1px dotted ButtonText;
+  }
+}
+.shell32 :where(.win-tab-list) { display:flex; align-items:end; padding-inline:2px }
+.shell32 :where(.win-tab) {
+  position:relative; box-sizing:border-box; height:18px; padding:2px 6px 1px; border:0;
+  border-radius:0; clip-path:polygon(0 2px,1px 2px,1px 1px,2px 1px,2px 0,
+    calc(100% - 2px) 0,calc(100% - 2px) 1px,calc(100% - 1px) 1px,
+    calc(100% - 1px) 2px,100% 2px,100% 100%,0 100%);
+  color:var(--win-text); background:var(--face); font:inherit;
+  box-shadow:inset -1px 0 var(--dark),inset 1px 1px var(--light),inset -2px 0 var(--shade),inset 2px 2px var(--win-edge);
+}
+/* Keep the stepped corners lit even where the clip removes the outer edge. */
+.shell32 :where(.win-tab)::before {
+  content:""; position:absolute; inset:1px 1px auto; height:1px;
+  background:linear-gradient(to right,var(--light) 1px,transparent 1px calc(100% - 1px),var(--dark) 0);
+}
+/* Two extra pixels on the selected tab cover the panel highlights. */
+.shell32 :where(.win-tab:is([aria-selected=true],input:checked + .win-tab)) { z-index:1; height:22px; margin:0 -2px -2px; padding:2px 8px 5px }
+.shell32 :where(.win-tab:is([aria-selected=true],input:checked + .win-tab))::after {
+  content:""; position:absolute; bottom:0; right:0; width:2px; height:1px; background:var(--face);
+}
+.shell32 :where(.win-tab:is([aria-selected=true],input:checked + .win-tab):not(:first-child))::after {
+  width:100%; box-sizing:border-box; border-left:1px solid var(--face); border-right:2px solid var(--face); background:none;
+}
+.shell32 :where(.win-tab:disabled,input:disabled + .win-tab) { color:var(--shade); text-shadow:1px 1px var(--light) }
+.shell32 :where(.win-tab:focus-visible,input:focus-visible + .win-tab) { outline:1px dotted currentColor; outline-offset:-3px }
+.shell32 :where(.win-tab-panel) { padding:2px; box-shadow:var(--raised) }
+
+/* Each radio owns the label and panel immediately after it. Keep the radio
+   focusable so the browser handles selection, arrow keys and form reset. */
+.shell32 :where(.win-tab-list:has(> input[type=radio])) { flex-wrap:wrap; position:relative }
+.shell32 :where(.win-tab-list > input[type=radio]) {
+  position:absolute; width:1px; height:1px; padding:0; margin:0; clip-path:inset(50%);
+}
+.shell32 :where(.win-tab-list > .win-tab-panel) {
+  order:1; box-sizing:border-box; flex:1 0 100%; min-width:0; margin-inline:-2px;
+}
+.shell32 .win-tab-list > input[type=radio]:not(:checked) + .win-tab + .win-tab-panel { display:none }
+
+.shell32 :where(.win-group) {
+  min-inline-size:0; padding:0 6px; border:1px solid var(--shade);
+  box-shadow:1px 1px var(--light),0 1px var(--light),1px 0 var(--light),inset 1px 1px var(--light);
+}
+/* A fieldset cuts its border around the legend, but its inset highlight
+   still paints underneath. Cover both lines, including the label margins. */
+.shell32 :where(.win-group > legend) { padding:0 2px; background:var(--win-group-face,var(--face)) }
+.shell32 :where(.win-check) { display:flex; align-items:center; gap:4px }
+.shell32 :where(.win-check input) {
+  --well:var(--light);
+  appearance:none; display:grid; place-items:center; flex:none; box-sizing:border-box;
+  width:13px; height:13px; margin:0; border:0; border-radius:0; padding:0;
+  color:var(--win-text); background:var(--well); box-shadow:var(--sunken);
+}
+.shell32 :where(.win-check input:is(:disabled,:active)) { --well:var(--face) }
+.shell32 :where(.win-check input[type=checkbox]:checked)::after {
+  content:""; width:7px; height:7px; background:currentColor; mask:var(--win-tick);
+}
+.shell32 :where(.win-check input[type=checkbox]:indeterminate)::after {
+  content:""; width:9px; height:9px; background:var(--win-checker); mask:none;
+}
+/* The 12px radio bitmap sits at the upper left of a 13px control cell. */
+.shell32 :where(.win-check input[type=radio]) {
+  position:relative; background:none; box-shadow:none;
+}
+.shell32 :where(.win-check input[type=radio])::before {
+  content:""; position:absolute; left:0; top:0; width:12px; height:12px;
+  background:var(--win-radio) left top / 16px 16px no-repeat var(--well);
+  clip-path:polygon(4px 0,8px 0,8px 1px,10px 1px,10px 2px,11px 2px,11px 4px,12px 4px,
+    12px 8px,11px 8px,11px 10px,10px 10px,10px 11px,8px 11px,8px 12px,4px 12px,
+    4px 11px,2px 11px,2px 10px,1px 10px,1px 8px,0 8px,0 4px,1px 4px,1px 2px,2px 2px,2px 1px,4px 1px);
+}
+.shell32 :where(.win-check input[type=radio]:checked)::after {
+  content:""; position:absolute; left:4px; top:4px; width:4px; height:4px;
+  background:currentColor;
+  clip-path:polygon(1px 0,3px 0,3px 1px,4px 1px,4px 3px,3px 3px,3px 4px,1px 4px,
+    1px 3px,0 3px,0 1px,1px 1px);
+}
+.shell32 :where(.win-check:has(input:disabled)) { color:var(--shade); text-shadow:1px 1px var(--light) }
+.shell32 :where(.win-check input:disabled) { color:var(--shade) }
+.shell32 :where(.win-check input:not(:has(+ span)):focus-visible,.win-check input:focus-visible + span,.win-range:focus-visible) {
+  outline:1px dotted var(--win-text); outline-offset:1px;
+}
+.shell32 :where(.win-combo) { display:inline-block; position:relative; height:21px }
+.shell32 :where(.win-combo select) {
+  appearance:none; box-sizing:border-box; width:100%; height:100%; padding:2px 20px 2px 4px;
+  color:var(--win-text); background:var(--light); box-shadow:var(--sunken);
+  border:0; border-radius:0; font:inherit;
+}
+.shell32 :where(.win-combo select:focus-visible) {
+  color:var(--light); background:var(--selected); outline:1px dotted var(--light); outline-offset:-3px;
+}
+.shell32 :where(.win-combo option) { background:var(--light); color:var(--win-text) }
+.shell32 :where(.win-combo select:disabled) { color:var(--shade); background:var(--face); opacity:1 }
+.shell32 :where(.win-combo)::before,.shell32 :where(.win-combo)::after { content:""; position:absolute; pointer-events:none }
+.shell32 :where(.win-combo)::before { inset:2px 2px 2px auto; width:16px; background:var(--face); box-shadow:var(--win-frame) }
+.shell32 :where(.win-combo)::after {
+  top:calc(50% - 2.5px); right:6px; width:8px; height:5px;
+  background:url("./win-icons.svg#down") -4px -6px / 16px 16px no-repeat;
+}
+.shell32 :where(.win-combo:has(select:disabled))::after { background-image:url("./win-icons.svg#down-disabled") }
+.shell32 :where(.win-combo:has(select:active:enabled))::before { box-shadow:var(--win-recess) }
+.shell32 :where(.win-combo:has(select:active:enabled))::after { translate:1px 1px }
+
+/* Keep the same popup geometry in both font modes. Browsers without
+   customizable selects retain the OS popup. */
+@supports (appearance:base-select) and selector(::picker(select)) {
+  .shell32 :where(.win-combo select),
+  .shell32 :where(.win-combo select)::picker(select) {
+    appearance:base-select; font:inherit; border-radius:0;
+  }
+  .shell32 :where(.win-combo select) {
+    display:flex; align-items:center; gap:0; white-space:nowrap; overflow:hidden;
+    min-height:0; padding-block:2px;
+  }
+  .shell32 :where(.win-combo select)::picker-icon,
+  .shell32 :where(.win-combo option)::checkmark { display:none }
+  .shell32 :where(.win-combo select)::picker(select) {
+    box-sizing:border-box; min-width:anchor-size(width); max-height:min(50vh,210px);
+    margin:0; padding:0; border:1px solid var(--win-text); box-shadow:none;
+    color:var(--win-text); background:var(--light); overflow:auto;
+  }
+  .shell32 :where(.win-combo option) {
+    display:block; min-height:13px; line-height:13px; padding:0 2px;
+    white-space:nowrap; cursor:default; outline:0;
+  }
+  .shell32 :where(.win-combo option:disabled) { color:var(--shade) }
+  .shell32 :where(.win-combo option:enabled:hover,
+    .win-combo select:not(:has(option:enabled:hover)) option:enabled:focus,
+    .win-combo select:not(:has(option:is(:hover,:focus))) option:checked) {
+    color:var(--light); background:var(--selected);
+  }
+  .shell32 :where(.win-combo select:open) {
+    color:var(--win-text); background:var(--light); outline:0;
+  }
+}
+
+.shell32 :where(.win-range) {
+  appearance:none; box-sizing:border-box; height:29px; margin:0; padding:0 0 7px; border:0;
+  background:
+    linear-gradient(var(--win-text) 0 0) left 5px bottom 1px / 1px 4px no-repeat,
+    linear-gradient(var(--win-text) 0 0) right 5px bottom 1px / 1px 4px no-repeat,
+    repeating-linear-gradient(90deg,var(--win-text) 0 1px,transparent 1px calc(100% / var(--steps,1))) left 5px bottom 2px / calc(100% - 11px) 3px no-repeat;
+  --thumb-tip:polygon(0 0,100% 0,100% 16px,10px 16px,10px 17px,9px 17px,9px 18px,
+    8px 18px,8px 19px,7px 19px,7px 20px,6px 20px,6px 21px,5px 21px,
+    5px 20px,4px 20px,4px 19px,3px 19px,3px 18px,2px 18px,2px 17px,1px 17px,1px 16px,0 16px);
+  --thumb:var(--win-thumb) left top / 32px 32px no-repeat var(--face);
+}
+.shell32 :where(.win-range)::-webkit-slider-runnable-track { height:4px; background:var(--face); box-shadow:var(--sunken) }
+.shell32 :where(.win-range)::-moz-range-track { height:4px; background:var(--face); box-shadow:var(--sunken) }
+.shell32 :where(.win-range)::-webkit-slider-thumb {
+  appearance:none; width:11px; height:21px; margin-top:-7px; background:var(--thumb); clip-path:var(--thumb-tip);
+}
+.shell32 :where(.win-range)::-moz-range-thumb {
+  width:11px; height:21px; translate:0 1px; border:0; border-radius:0; background:var(--thumb); clip-path:var(--thumb-tip);
+}
+
+.shell32 :where(.win-progress) {
+  position:relative; height:16px; background:var(--face); box-shadow:var(--win-recess);
+}
+.shell32 :where(.win-progress)::after {
+  content:""; position:absolute; inset:2px auto 2px 2px; max-width:calc(100% - 4px); pointer-events:none;
+  background:repeating-linear-gradient(90deg,var(--selected) 0 8px,transparent 8px 10px);
+  width:clamp(0px,var(--win-progress,0%),100%);
+  width:clamp(0px,round(up,var(--win-progress,0%),10px),100%);
+}
+.shell32 :where(.win-progress progress) {
+  position:absolute; inset:0; width:100%; height:100%; margin:0; opacity:0;
+}

@@ -1,0 +1,102 @@
+.shell32.win-host {
+  position:fixed; inset:0; display:grid; place-items:center; pointer-events:none;
+}
+.shell32.win-host > * { pointer-events:auto }
+.shell32 .win-app {
+  --frame-width:6px;
+  display:flex; flex-direction:column; min-width:min(180px,100vw); min-height:min(72px,100dvh);
+  max-width:100vw; max-height:100dvh; width:calc(var(--client-width,640px) + var(--frame-width));
+}
+.shell32 .win-app.win-resizable { --frame-width:8px }
+.shell32 .win-app > :not(.win-client) { flex:none }
+.shell32 .win-app > .win-menu-bar[hidden],
+.shell32 .win-app > .win-toolbar[hidden], .shell32 .win-app > .win-status[hidden],
+.shell32 .win-status [data-win-status-hint]:not([hidden]) + [role=status] { display:none }
+.shell32 .win-app .win-status > span { white-space:pre }
+/* Native caption switches and the controller use the same layouts.
+   Browser resizing writes inline dimensions. Override them only while
+   maximized/minimized so restoring recovers the user's chosen size. */
+.shell32 .win-app:is([data-win-maximized],:has(> .win-caption .win-maximize:checked)),
+.shell32:fullscreen .win-app {
+  position:fixed; inset:0; width:100% !important; height:100% !important; padding:0; box-shadow:none;
+  --win-draggable:0; resize:none; z-index:1;
+  & > .win-resize, & > .win-status.win-grip > :last-child::after { display:none }
+}
+.shell32 .win-app:is([data-win-minimized],:has(> .win-caption .win-minimize:checked)) {
+  position:fixed; inset:auto auto 0 0; width:min(240px,100vw) !important; height:auto !important; min-height:0;
+  --win-draggable:0; resize:none; z-index:1; padding:4px; box-shadow:var(--win-frame);
+  & > :not(.win-caption) { display:none }
+  & > .win-caption input.win-maximize { display:none }
+}
+.shell32 .win-client {
+  min-width:0; min-height:0; height:var(--client-height,auto); flex:1 1 auto; overflow:auto;
+}
+.shell32 [data-win-scaling] {
+  display:flex; background:#000; overflow:auto; align-items:flex-start;
+}
+.shell32 [data-win-scaling] > canvas { display:block; flex:none; margin:auto; image-rendering:pixelated }
+.shell32 [data-win-scaling] > canvas:focus-visible { outline:1px dotted white; outline-offset:-1px }
+.shell32 [data-win-scaling=fit] > canvas { width:100%; height:100%; object-fit:contain }
+.shell32 .win-tooltip { position:fixed }
+.shell32 :where(.win-button,span)[data-win-tip] { position:relative }
+.shell32 .win-tooltip,
+.shell32:not([data-win-hints]) :where(.win-button,span)[data-win-tip]:is(:hover,:focus-visible)::before {
+  z-index:10001; pointer-events:none; background:#ffffe1; color:#000;
+  border:1px solid; padding:2px 4px; box-sizing:border-box; max-width:min(320px,100vw);
+  overflow-wrap:anywhere;
+}
+.shell32:not([data-win-hints]) :where(.win-button,span)[data-win-tip]:is(:hover,:focus-visible)::before {
+  content:attr(data-win-tip); position:absolute; bottom:calc(100% + 3px); left:0;
+  width:max-content; font:11px/13px var(--system-font); text-align:left; white-space:normal;
+}
+.shell32 .win-menu-bar > details > .items,
+.shell32 .win-system-menu { max-height:100dvh }
+.shell32 .win-menu-bar .items[data-scroll], .shell32 .win-system-menu[data-scroll] { overflow:auto }
+.shell32 .win-dialog-box {
+  width:max-content; min-width:min(260px,96vw); max-width:min(96vw,540px); max-height:96dvh;
+  overflow:auto; pointer-events:auto;
+}
+.shell32 .win-dialog-body { padding:12px; overflow-wrap:anywhere }
+.shell32 .win-dialog-body:has(.win-sheet) { padding:8px }
+.shell32 .win-dialog-body .win-progress { margin-top:8px }
+.shell32 .win-message { display:flex; align-items:center; gap:16px; padding:18px; white-space:pre-line }
+.shell32 :is(.win-error,.win-question) {
+  width:30px; height:30px; flex:none; border:1px solid black; border-radius:50%;
+  box-shadow:inset 1px 1px white,1px 1px #808080; color:white;
+  background:#c00; text-align:center; font:bold 25px/30px Arial,sans-serif;
+}
+.shell32 .win-question { background:#000080 }
+.shell32 .win-error::before { content:"×" }
+.shell32 .win-question::before { content:"?" }
+.shell32 .win-feedback:not(:empty) { max-width:320px; padding:0 12px 8px; color:#800000; overflow-wrap:anywhere }
+.shell32 .win-actions { display:flex; justify-content:flex-end; flex-wrap:wrap; gap:6px; padding:0 8px 8px }
+.shell32 .win-actions:empty { display:none }
+.shell32 .win-actions .win-button { min-width:75px }
+.shell32 .win-message + .win-feedback + .win-actions { justify-content:center }
+.shell32 .win-field { display:grid; gap:5px; min-width:0 }
+.shell32 .win-form { display:grid; gap:10px; padding:10px; min-width:0 }
+.shell32 .win-form > .win-actions { padding:0 }
+.shell32 .win-form :where(.win-group) { display:grid; gap:6px; padding:6px 9px 10px; margin:0 }
+.shell32 .win-form :where(.win-combo, .win-edit, .win-list) { min-width:0; max-width:100% }
+.shell32 .win-file-picker { display:grid; width:min(310px,76vw); gap:8px }
+.shell32 .win-file-picker .win-list { width:100% }
+.shell32 .win-sheet .win-tab-panel { padding:10px; min-width:min(250px,70vw) }
+.shell32 .win-sheet .win-tab { flex:none }
+
+@media (forced-colors:active) {
+  .shell32 :is(.win-window,.win-button,.win-edit,.win-tab,.win-combo select,.win-window-controls :is(button,input)) {
+    border:1px solid ButtonText;
+  }
+  .shell32 .win-check input { appearance:auto; display:inline-block }
+  .shell32 .win-check input::before, .shell32 .win-check input::after,
+  .shell32 .win-progress::after, .shell32 .win-combo::before, .shell32 .win-combo::after { display:none }
+  .shell32 .win-progress progress { opacity:1; appearance:auto }
+  .shell32 .win-combo select, .shell32 .win-range { appearance:auto }
+  .shell32 .win-window-controls :is(button,input):empty::before, .shell32 .win-window-controls :is(button,input):empty::after,
+  .shell32 .items [aria-checked=true]::before, .shell32 .items [aria-pressed=true]::before {
+    forced-color-adjust:none; background:ButtonText;
+  }
+  .shell32 :is(.win-tab[aria-selected=true],input:focus-visible + .win-tab,.items :focus,.win-button:focus-visible) {
+    outline:1px solid Highlight; outline-offset:-2px;
+  }
+}

@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="en" class="shell32" data-win-pixels>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Control Panel · Shell32.css</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="../src/shell32.css">
+  <link rel="stylesheet" href="./no-js.css">
+</head>
+<body>
+<main class="win-window win-app win-resizable" aria-label="Control Panel" data-win-draggable>
+  <header class="win-caption" data-win-drag-handle tabindex="0">
+    <i class="win-computer" aria-hidden="true"></i>
+    <span class="win-title">Control Panel</span>
+    <div class="win-window-controls">
+      <input class="win-minimize" type="checkbox" aria-label="Minimize">
+      <input class="win-maximize" type="checkbox" aria-label="Maximize">
+    </div>
+  </header>
+  <nav class="win-menu-bar" aria-label="Main">
+    <details name="menus">
+      <summary><u>F</u>ile</summary>
+      <div class="items">
+        <button type="reset" form="preferences"><span><u>R</u>eset settings</span></button>
+        <hr>
+        <a href="../src/shell32.css"><span>View <u>s</u>tylesheet</span></a>
+      </div>
+    </details>
+    <details name="menus">
+      <summary><u>H</u>elp</summary>
+      <div class="items">
+        <button type="button" popovertarget="tips"><span><u>K</u>eyboard tips</span></button>
+        <button type="button" commandfor="about" command="show-modal"><span><u>A</u>bout Shell32.css...</span></button>
+      </div>
+    </details>
+  </nav>
+  <form id="preferences" class="win-client win-form">
+    <div class="win-tab-list" role="group" aria-label="Settings">
+      <input type="radio" name="page" id="appearance" aria-controls="display" checked>
+      <label class="win-tab" for="appearance">Appearance</label>
+      <section class="win-tab-panel" id="display" aria-label="Appearance">
+        <div class="preview" aria-label="Color scheme preview">
+          <div class="win-window behind" data-win-inactive>
+            <div class="win-caption">Inactive Window</div>
+          </div>
+          <div class="win-window sample">
+            <div class="win-caption"><i class="win-folder"></i>Active Window</div>
+            <div class="win-menu-bar sample-menu" inert><span>Normal</span><span>Disabled</span><span>Selected</span></div>
+            <div class="win-edit">Window Text</div>
+          </div>
+          <div class="win-window message">
+            <div class="win-caption">Message Box</div>
+            <div><i class="win-info" aria-hidden="true"></i>Sample text</div>
+            <label class="win-button win-default" for="show-preview">OK</label>
+          </div>
+        </div>
+        <label class="win-field">Scheme
+          <span class="win-combo">
+            <select class="win-theme" name="scheme">
+              <option value="nt">Windows NT 4.0</option>
+              <option value="98" selected>Windows 98 SE</option>
+              <option value="me">Windows Me</option>
+              <option value="xp-classic">Windows XP Classic</option>
+              <option value="server-2003">Windows Server 2003</option>
+            </select>
+          </span>
+        </label>
+        <label class="win-check"><input id="show-preview" type="checkbox" checked><span>Show message box in preview</span></label>
+      </section>
+      <input type="radio" name="page" id="controls" aria-controls="options">
+      <label class="win-tab" for="controls">Controls</label>
+      <section class="win-tab-panel" id="options" aria-label="Controls">
+        <label class="win-field">Player name
+          <input class="win-edit" name="player" value="Guest" maxlength="32">
+        </label>
+        <div class="columns">
+          <fieldset class="win-group">
+            <legend>Display</legend>
+            <label class="win-check"><input type="radio" name="size" checked><span>Actual size</span></label>
+            <label class="win-check"><input type="radio" name="size"><span>Fit to window</span></label>
+            <label class="win-check"><input type="radio" name="size"><span>Full screen</span></label>
+          </fieldset>
+          <fieldset class="win-group">
+            <legend>Sound</legend>
+            <label class="win-check"><input type="checkbox" checked><span>Play sounds</span></label>
+            <label class="win-check"><input type="checkbox" checked><span>Music</span></label>
+            <label class="win-check"><input type="checkbox" disabled><span>Surround</span></label>
+          </fieldset>
+        </div>
+        <label class="win-field">Volume
+          <input type="range" value="65" step="5" class="win-range">
+        </label>
+        <div class="win-field">Installation progress
+          <div class="win-progress"><progress value="70" max="100" aria-label="Installation progress"></progress></div>
+        </div>
+      </section>
+      <input type="radio" name="page" id="folders" aria-controls="files">
+      <label class="win-tab" for="folders">Folders</label>
+      <section class="win-tab-panel" id="files" aria-label="Folders">
+        <div class="columns">
+          <div class="win-field">Folder tree
+            <div class="win-tree">
+              <details open>
+                <summary><i class="win-computer"></i>My Computer</summary>
+                <details open>
+                  <summary><i class="win-folder"></i>Documents</summary>
+                  <div><i class="win-document"></i>Readme.txt</div>
+                </details>
+                <details>
+                  <summary><i class="win-folder"></i>Games</summary>
+                  <div><i class="win-document"></i>Save 01</div>
+                </details>
+              </details>
+            </div>
+          </div>
+          <label class="win-field">Recent files
+            <select class="win-list" size="6" multiple>
+              <option selected>Readme.txt</option><option>Notes.txt</option>
+              <option>Hills.bmp</option><option>Menu.wav</option>
+              <option>Install.log</option><option>Settings.ini</option>
+              <option>Welcome.txt</option><option>Clouds.bmp</option>
+            </select>
+          </label>
+        </div>
+        <label class="win-field">Notes<textarea class="win-edit" rows="4">Expand a folder or select several files.</textarea></label>
+      </section>
+    </div>
+    <div class="win-actions">
+      <button class="win-button" type="reset" data-win-tip="Restore all defaults">Reset</button>
+      <button class="win-button" type="button" commandfor="about" command="show-modal">About...</button>
+      <button class="win-button" type="button" popovertarget="tips">Help</button>
+    </div>
+  </form>
+  <footer class="win-status win-grip"><span>Shell32.css</span><span>HTML + CSS</span></footer>
+  <dialog class="win-window win-dialog-box" id="about" aria-labelledby="about-title">
+    <header class="win-caption">
+      <span class="win-title" id="about-title">About Shell32.css</span>
+      <div class="win-window-controls">
+        <button type="button" class="win-close" commandfor="about" command="close" aria-label="Close"></button>
+      </div>
+    </header>
+    <form method="dialog">
+      <div class="win-dialog-body win-message"><i class="win-info" aria-hidden="true"></i><div><b>Shell32.css</b><br>Classic Windows controls<br>HTML and CSS only</div></div>
+      <div class="win-actions"><button class="win-button win-default" autofocus>OK</button></div>
+    </form>
+  </dialog>
+  <aside class="win-window" id="tips" popover>
+    <div class="win-caption">Keyboard tips</div>
+    <div class="win-dialog-body">Use Tab to move between controls. Use arrow keys to switch pages or choose a scheme. Press Escape to dismiss this tip.</div>
+  </aside>
+</main>
+</body>
+</html>

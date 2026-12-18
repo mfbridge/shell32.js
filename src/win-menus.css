@@ -1,0 +1,70 @@
+.shell32 :where(.win-menu-bar) {
+  position:relative; z-index:2; display:flex; align-items:start; flex-wrap:wrap; box-sizing:border-box; min-height:19px;
+  padding:1px 0; border-bottom:1px solid var(--shade); color:var(--win-text); background:var(--win-menu-bar,var(--face)); user-select:none;
+}
+.shell32 :where(:is(.win-menu-bar,.win-context,.win-caption) details) { position:relative }
+.shell32 :where(:is(.win-menu-bar,.win-context,.win-caption) summary) { display:block; list-style:none; cursor:default }
+.shell32 :where(:is(.win-menu-bar,.win-context,.win-caption) summary)::-webkit-details-marker { display:none }
+.shell32 :where(.win-menu-bar > details > summary) {
+  width:var(--win-heading-width); padding:0 var(--win-heading-padding);
+  border:1px solid transparent; line-height:16px;
+}
+.shell32 :where(.win-menu-bar > details > summary:is(:hover,:focus-visible)) { border-color:var(--light) var(--shade) var(--shade) var(--light); outline:0 }
+.shell32 :where(.win-menu-bar > details[open] > summary) { border-color:var(--shade) var(--light) var(--light) var(--shade) }
+.shell32 :where(:is(.win-menu-bar,.win-context,.win-caption) .items) {
+  position:absolute; box-sizing:border-box; z-index:1; left:0; top:100%;
+  min-width:min(155px,100vw - 6px); width:max-content; max-width:calc(100vw - 6px);
+  padding:3px; background:var(--face); box-shadow:var(--win-frame);
+}
+.shell32 :where(:is(.win-menu-bar,.win-context,.win-caption) .items .items) { top:-3px; left:calc(100% - 3px) }
+.shell32 :where(:is(.win-menu-bar,.win-context,.win-caption) .items > :is(button,a),:is(.win-menu-bar,.win-context,.win-caption) .items > details > summary) {
+  box-sizing:border-box; display:flex; align-items:center; gap:20px; position:relative; width:100%; min-height:17px; margin:0;
+  padding:2px 19px 2px var(--win-command-indent); border:0; border-radius:0; background:transparent; color:inherit; font:inherit;
+  text-align:left; text-decoration:none; white-space:nowrap; cursor:default;
+}
+.shell32 :where(:is(.win-menu-bar,.win-context,.win-caption) .menu-key) { margin-left:auto }
+/* The menu tick sits one pixel below center. Keep the mask on whole pixels. */
+.shell32 :where(:is(.win-menu-bar,.win-context,.win-caption) .items > :is([aria-pressed=true],[aria-checked=true]))::before {
+  content:""; position:absolute; left:4px; top:6px; width:7px; height:7px;
+  background:currentColor; mask:var(--win-tick);
+}
+.shell32 :where(:is(.win-menu-bar,.win-context,.win-caption) .items > details > summary)::after {
+  content:""; position:absolute; right:6px; width:4px; height:7px; background:currentColor;
+  clip-path:polygon(0 0,1px 0,1px 1px,2px 1px,2px 2px,3px 2px,3px 3px,4px 3px,4px 4px,3px 4px,3px 5px,2px 5px,2px 6px,1px 6px,1px 7px,0 7px);
+}
+.shell32 :where(:is(.win-menu-bar,.win-context,.win-caption):not([data-win-keyboard],[data-win-crossing]) .items :is(button:enabled,a,summary):hover,
+  :is(.win-menu-bar,.win-context,.win-caption)[data-win-keyboard] .items :is(button:enabled,a,summary):focus,
+  :is(.win-menu-bar,.win-context,.win-caption) .items details[open] > summary) {
+  color:white; background:var(--selected); outline:0;
+}
+.shell32 :where(:is(.win-menu-bar,.win-context,.win-caption) .items button:disabled) { color:var(--shade); text-shadow:1px 1px var(--light) }
+.shell32 :where(:is(.win-menu-bar,.win-context,.win-caption) .items hr,:is(.win-menu-bar,.win-context,.win-caption) .items [role=separator]) {
+  display:block; box-sizing:border-box; height:2px; padding:0; margin:3px 1px;
+  border:0; border-top:1px solid var(--shade); border-bottom:1px solid var(--light);
+}
+
+.shell32 :where(.win-context) {
+  position:fixed; z-index:10000; user-select:none; color:var(--win-text);
+  font:11px/13px var(--system-font); text-align:left;
+}
+.shell32 :where(.win-context > .items) { position:relative; top:0; outline:0 }
+.shell32 :where(.win-context .items [data-default]) { font-weight:bold }
+.shell32 :where(:is(.win-context,.win-menu-bar) .items [role=menuitemradio][aria-checked=true])::before {
+  mask:none; width:6px; height:6px; top:6px; left:5px; clip-path:polygon(1px 0,5px 0,5px 1px,6px 1px,6px 5px,5px 5px,5px 6px,1px 6px,1px 5px,0 5px,0 1px,1px 1px);
+}
+.shell32 :where(.win-context .items) { max-height:100dvh }
+.shell32 :where(.win-context .items[data-scroll]) { overflow:auto }
+.shell32 :where(:is(.win-context,.win-menu-bar) .items :focus) { outline:0 }
+
+.shell32 :where(.win-menu-bar:not([data-win-menu-bound]) .items :focus-visible) {
+  outline:1px dotted currentColor; outline-offset:-2px;
+}
+
+.shell32 :where(.win-caption:has([data-win-system-menu])) { position:relative; z-index:3 }
+.shell32 :where(.win-system-button) {
+  display:grid; place-items:center; flex:none; width:16px; height:16px; padding:0;
+  border:0; background:transparent; color:inherit;
+}
+.shell32 :where(.win-system-button:focus-visible) { outline:1px dotted currentColor; outline-offset:-1px }
+.shell32 :where(.win-system-menu) { color:var(--win-text); font:11px/13px var(--system-font); outline:0 }
+.shell32 :where(.win-system-menu [data-win-command="Close"]) { font-weight:bold }

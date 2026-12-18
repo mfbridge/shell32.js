@@ -1,0 +1,150 @@
+.shell32 :where(.win-window) {
+  box-sizing:border-box;
+  padding:3px;
+  background:var(--face);
+  color:var(--win-text);
+  border:0;
+  box-shadow:var(--win-frame);
+}
+.shell32 :where(.win-window.win-resizable) { padding:4px }
+/* The optional eight-edge resizer replaces this one browser handle. */
+.shell32 :where(.win-window.win-resizable:not([inert],[inert] *):not(:has(> .win-resize))) {
+  resize:both; overflow:auto; max-width:100%; max-height:100dvh;
+}
+.shell32 :where(.win-window.win-resizable:has(> .win-menu-bar details[open])) {
+  overflow:visible;
+}
+.shell32 :where(dialog.win-window)::backdrop { background:transparent }
+.shell32 :where(.win-window:is([data-win-draggable],.win-resizable)) {
+  position:relative;
+  left:var(--win-x, 0px); top:var(--win-y, 0px);
+}
+.shell32 :where(.win-resizable[data-win-maximized]) {
+  width:auto !important; height:auto !important;
+}
+.shell32 :where(.win-resize) {
+  position:absolute; inset:0; pointer-events:none; user-select:none;
+}
+.shell32 :where([data-win-maximized] > .win-resize) { display:none }
+.shell32 :where([data-win-resize]) {
+  position:absolute; pointer-events:auto; touch-action:none; width:12px; height:12px;
+}
+.shell32 :where([data-win-resize^=n]) { top:0 }
+.shell32 :where([data-win-resize^=s]) { bottom:0 }
+.shell32 :where([data-win-resize$=w]) { left:0 }
+.shell32 :where([data-win-resize$=e]) { right:0 }
+.shell32 :where([data-win-resize=n],[data-win-resize=s]) {
+  left:0; width:100%; height:4px; cursor:ns-resize;
+}
+.shell32 :where([data-win-resize=w],[data-win-resize=e]) {
+  top:0; height:100%; width:4px; cursor:ew-resize;
+}
+.shell32 :where([data-win-resize=nw],[data-win-resize=se]) { cursor:nwse-resize }
+.shell32 :where([data-win-resize=ne],[data-win-resize=sw]) { cursor:nesw-resize }
+.shell32 :where([data-win-resize=nw],[data-win-resize=ne],[data-win-resize=sw],[data-win-resize=se]) {
+  clip-path:polygon(0 0,100% 0,100% 4px,4px 4px,4px 100%,0 100%);
+}
+.shell32 :where([data-win-resize=ne]) { transform:scaleX(-1) }
+.shell32 :where([data-win-resize=sw]) { transform:scaleY(-1) }
+.shell32 :where([data-win-resize=se]) { transform:scale(-1) }
+.shell32 :where(.win-resizable:has(> .win-grip) > .win-resize > [data-win-resize=se]) {
+  width:20px; height:20px; clip-path:none;
+}
+.shell32 :where([data-win-drag-handle]) { touch-action:none; user-select:none }
+.shell32 :where([data-win-drag-handle]:focus-visible) { outline:1px dotted currentColor; outline-offset:-3px }
+.shell32 :where(.win-button) {
+  border:0;
+  border-radius:0;
+  color:var(--win-text);
+  background:var(--face);
+  box-shadow:var(--raised);
+  box-sizing:border-box; padding:2px 12px 4px; min-height:23px; appearance:none;
+  font:inherit;
+}
+.shell32 :where(.win-button:is(:active:enabled,[aria-pressed=true])) {
+  box-shadow:inset 0 0 0 1px var(--dark),inset 0 0 0 2px var(--shade);
+  padding:3px 11px 3px 13px;
+}
+/* Center an optional label on whole pixels in a 75px dialog action. */
+@supports (width:calc-size(max-content,round(up,size,2px))) {
+  .shell32 :where(.win-button > .win-label:only-child) {
+    display:block; margin-inline:auto; text-align:left;
+    width:calc-size(max-content,100% - round(down,(100% - size) / 2,1px) * 2);
+  }
+}
+.shell32 :where(.win-button:focus-visible) { outline:1px dotted currentColor; outline-offset:-4px }
+.shell32 :where(.win-button:disabled) { color:var(--shade); text-shadow:1px 1px var(--light) }
+.shell32 :where([data-win-page]) { box-sizing:border-box }
+.shell32 :where([data-win-page][data-win-type=desktop]) { width:100% }
+.shell32 :where([data-win-page][data-win-type=window]) {
+  width:min(100%, var(--win-page-width, 640px));
+  margin-inline:auto;
+}
+.shell32 :where([data-win-page][data-win-type=dialog]) {
+  width:min(100%, var(--win-page-width, 360px));
+  margin-inline:auto;
+}
+.shell32 :where(.win-menu-bar,.win-window,[data-win-page])[hidden] { display:none !important }
+
+.shell32 :where(.win-caption) {
+  --win-caption-stop:max(0px,100% - var(--win-caption-cut));
+  display:flex; align-items:center; gap:2px; flex:none; white-space:nowrap;
+  box-sizing:border-box; margin:0; padding:1px 2px; min-height:18px; font:bold 11px/16px var(--system-font);
+  color:var(--win-caption-text);
+  --win-fade:linear-gradient(90deg,var(--win-caption-start) var(--win-caption-origin,0px),var(--win-caption-end))
+    left center / var(--win-caption-stop) 100%;
+  background:var(--win-strip,var(--win-fade)) no-repeat var(--win-caption-end);
+}
+
+.shell32 :where(.win-title) { overflow:hidden; white-space:nowrap; text-overflow:ellipsis }
+.shell32 :where(.win-caption:has(> .win-system-button)) { --win-caption-origin:18px }
+.shell32 :where(.win-window:is([data-win-inactive],:has(> dialog:modal)) > .win-caption) {
+  color:var(--win-inactive-text);
+  --win-caption-start:var(--win-inactive-start);
+  --win-caption-end:var(--win-inactive-end);
+}
+
+/* The gradient ends at the caption buttons, leaving a solid strip behind them. */
+.shell32 :where(.win-caption:has(.win-window-controls)) { --win-caption-cut:54px }
+.shell32 :where(.win-caption:has(.win-window-controls > :only-child)) { --win-caption-cut:18px }
+.shell32 :where(.win-caption:has(.win-window-controls > :nth-child(2):last-child)) { --win-caption-cut:36px }
+.shell32[data-win-pixels] :where(.win-caption) { image-rendering:pixelated }
+.shell32 :where(.win-window-controls) { display:flex; margin-left:auto; flex:none }
+.shell32 :where(.win-window-controls :is(button,input[type=checkbox])) {
+  display:grid; place-items:center; position:relative; width:16px; height:14px; margin:0; padding:0; appearance:none;
+  border:0; border-radius:0; background:var(--face); color:#000; box-shadow:var(--raised);
+}
+.shell32 :where(.win-window-controls :is(button,input[type=checkbox]):active:enabled) { box-shadow:var(--sunken) }
+.shell32 :where(.win-window-controls :is(button,input[type=checkbox]):active:enabled)::before { translate:1px 1px }
+.shell32 :where(.win-window-controls :is(button,input[type=checkbox]):focus-visible) { outline:1px dotted #000; outline-offset:-3px }
+.shell32 :where(.win-window-controls :is(button,input[type=checkbox]):disabled) { color:var(--shade) }
+.shell32 :where(:is(.win-system-menu,.win-context) [data-win-command]:disabled) {
+  filter:drop-shadow(1px 1px var(--light));
+}
+.shell32 :where(.win-window-controls > .win-close:not(:first-child)) { margin-left:2px }
+
+/* Filled 1px steps avoid antialiasing the Marlett-style diagonals. */
+.shell32 :where(.win-minimize,[data-win-command="Minimize"]) {
+  --win-symbol:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 14'%3E%3Cpath d='M4 9h6v2H4z'/%3E%3C/svg%3E");
+}
+.shell32 :where(.win-maximize,[data-win-command="Maximize"]) {
+  --win-symbol:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 14'%3E%3Cpath fill-rule='evenodd' d='M3 2h9v9H3zM4 4h7v6H4z'/%3E%3C/svg%3E");
+}
+.shell32 :where(.win-restore,.win-window-controls input:checked,[data-win-command="Restore"]) {
+  --win-symbol:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 14'%3E%3Cpath fill-rule='evenodd' d='M5 2h6v6H9V7h1V4H6v1H5zM3 5h6v6H3zM4 7h4v3H4z'/%3E%3C/svg%3E");
+}
+.shell32 :where(.win-close,[data-win-command="Close"]) {
+  --win-symbol:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 14'%3E%3Cpath d='M4 3h2v1H4zM10 3h2v1h-2zM5 4h2v1H5zM9 4h2v1H9zM6 5h4v1H6zM7 6h2v1H7zM6 7h4v1H6zM5 8h2v1H5zM9 8h2v1H9zM4 9h2v1H4zM10 9h2v1h-2z'/%3E%3C/svg%3E");
+}
+.shell32 :where(.win-help) {
+  --win-symbol:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 14'%3E%3Cpath d='M6 2h4v1h1v2h-1v1H9v2H7V6h1V5h1V3H7v2H5V3h1zM7 9h2v2H7z'/%3E%3C/svg%3E");
+}
+.shell32 :where(.win-window-controls :is(button,input[type=checkbox]):empty,:is(.win-system-menu,.win-context) [data-win-command])::before,
+.shell32 :where(.win-window-controls :is(button,input[type=checkbox]):empty:disabled)::after {
+  content:""; position:absolute; inset:0; width:16px; height:14px; margin-block:auto;
+  background:currentColor; mask:var(--win-symbol,linear-gradient(transparent,transparent)) center / 16px 14px no-repeat;
+  pointer-events:none;
+}
+.shell32 :where(.win-window-controls :is(button,input[type=checkbox]):empty:disabled)::before {
+  background:var(--light); translate:1px 1px;
+}

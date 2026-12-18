@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en" class="shell32" data-win-pixels data-win-theme="98">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Display Properties · Shell32.js</title>
+  <link rel="icon" href="../src/win-icons.svg#computer" type="image/svg+xml">
+  <link rel="stylesheet" href="../src/shell32.css">
+  <link rel="stylesheet" href="./reference-gallery.css">
+  <script type="module" src="./reference-gallery.js"></script>
+</head>
+<body>
+  <nav class="win-window" aria-label="Reference actions">
+    <a href="./shell-gallery.html">Widget Explorer</a>
+    <label for="scheme">Scheme</label>
+    <div class="win-combo"><select id="scheme">
+      <option value="nt">Windows NT 4.0</option>
+      <option value="98">Windows 98 SE</option>
+      <option value="me">Windows Me</option>
+      <option value="xp-classic">Windows XP Classic</option>
+      <option value="server-2003">Windows Server 2003</option>
+    </select></div>
+    <a id="source">Original screenshot</a>
+  </nav>
+  <main id="properties" class="win-window win-dialog" aria-label="Display Properties specimen">
+    <header class="win-caption" inert>Display Properties
+      <div class="win-window-controls">
+        <button class="win-help" aria-label="Help"></button>
+        <button class="win-close" aria-label="Close"></button>
+      </div>
+    </header>
+    <section>
+      <div class="win-tab-list" inert></div>
+      <div class="win-tab-panel"></div>
+    </section>
+    <footer inert>
+      <button class="win-button win-default"><span class="win-label">OK</span></button>
+      <button class="win-button"><span class="win-label">Cancel</span></button>
+      <button class="win-button" disabled><span class="win-label"><u>A</u>pply</span></button>
+    </footer>
+  </main>
+  <p>Static reference at 96 dpi. <span id="hint"></span>Use Widget Explorer to try the controls.</p>
+</body>
+</html>

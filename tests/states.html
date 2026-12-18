@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en" class="shell32" data-win-pixels data-win-theme="nt">
+<head>
+  <meta charset="utf-8">
+  <title>Classic control states</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="../src/shell32.css">
+  <style>
+    body { margin:0; background:var(--face) }
+    main.win-window { width:407px; padding:0; box-shadow:none }
+    .row { display:flex; align-items:start; gap:12px; margin:12px; height:32px }
+    .row .win-button { width:75px; padding-inline:2px }
+    .win-status { width:150px }
+    .win-combo { width:160px }
+  </style>
+</head>
+<body>
+  <main class="win-window">
+    <header class="win-caption">
+      <span class="win-system-button"><i class="win-computer"></i></span>
+      <span class="win-title">My Computer</span>
+      <div class="win-window-controls"></div>
+    </header>
+  </main>
+  <div class="row">
+    <button class="win-button win-default" id="permission"><span class="win-label"><u>P</u>ermissions</span></button>
+    <button class="win-button" id="action"><span class="win-label">Apply</span></button>
+    <button class="win-button" id="disabled" disabled><span class="win-label">Apply</span></button>
+    <i class="win-info"></i>
+    <div class="win-status win-grip"><span>Ready</span></div>
+  </div>
+  <div class="row">
+    <label class="win-check"><input type="checkbox" id="check"><span>Option</span></label>
+    <label class="win-check"><input type="radio" id="radio" checked><span>Choice</span></label>
+    <label class="win-check"><input type="checkbox" disabled checked><span>Disabled</span></label>
+    <div class="win-combo">
+      <select id="choose" aria-label="List">
+        <option>First</option><option disabled>Disabled</option><option>Third</option>
+      </select>
+    </div>
+  </div>
+  <div class="row win-toolbar">
+    <button class="win-button" id="tool"><i class="win-folder"></i>Folders</button>
+    <button class="win-button" disabled><i class="win-computer"></i>Computer</button>
+    <div class="win-window-controls">
+      <button class="win-minimize" disabled aria-label="Minimize"></button>
+      <button class="win-maximize" disabled aria-label="Maximize"></button>
+      <button class="win-close" disabled aria-label="Close"></button>
+    </div>
+  </div>
+  <nav class="win-menu-bar"></nav>
+  <div id="icons" style="width:32px;background:white"><i class="win-folder"></i><i class="win-document"></i></div>
+  <div id="labels" style="background:white"></div>
+  <script type="module">
+    import { mountShell } from '../src/shell32.js';
+    const root = document.documentElement;
+    const main = document.querySelector('main');
+    const icon = main.querySelector('.win-system-button');
+    mountShell(root);
+    window.caption = ([name, theme, width, title]) => {
+      root.dataset.winTheme = theme;
+      main.style.width = width + 'px';
+      main.toggleAttribute('data-win-inactive', name.endsWith('-full'));
+      main.querySelector('.win-title').textContent = title;
+      const dialog = name === 'index-full' || name === 'index-run';
+      if (dialog) icon.remove();
+      else main.firstElementChild.prepend(icon);
+      const commands = dialog ? ['help', 'close'] :
+        ['minimize', name === 'server-filemanager' ? 'restore' : 'maximize', 'close'];
+      const group = main.querySelector('.win-window-controls');
+      group.replaceChildren(...commands.map(command => {
+        const button = document.createElement('button');
+        button.className = 'win-' + command;
+        button.setAttribute('aria-label', command);
+        return button;
+      }));
+    };
+  </script>
+</body>
+</html>

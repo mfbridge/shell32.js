@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Sketchpad · Shell32.js</title>
+  <link rel="icon" href="../src/win-icons.svg#computer" type="image/svg+xml">
+  <link rel="stylesheet" href="../src/shell32.css">
+  <style>
+    body { margin:0; background:#008080 }
+    .win-client canvas { cursor:crosshair; touch-action:none }
+    .win-toolbar { flex-wrap:wrap }
+    .win-toolbar button i { margin-right:4px }
+    #launcher { position:absolute; top:12px; left:12px }
+    .win-sheet label { margin-block:6px }
+  </style>
+  <script type="module" src="./example.js"></script>
+</head>
+<body>
+  <noscript>
+    <main class="shell32">
+      <div class="win-window">
+        <header class="win-caption">Shell32.css</header>
+        <p>Sketchpad needs JavaScript. <a href="./no-js.html">Open the HTML and CSS control panel</a>.</p>
+      </div>
+    </main>
+  </noscript>
+  <div class="shell32" id="launcher" hidden>
+    <button class="win-button">Sketchpad</button>
+    <a class="win-button" href="./shell-gallery.html">Widget Explorer</a>
+  </div>
+</body>
+</html>

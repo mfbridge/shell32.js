@@ -1,0 +1,227 @@
+/* 32-pixel desktop icons on the classic 75-pixel grid. */
+.shell32 .win-desktop {
+  position:fixed; inset:0 0 var(--win-taskbar-height,28px); display:grid; align-content:start;
+  grid-auto-flow:column; grid-template-rows:repeat(auto-fill,75px); grid-auto-columns:75px;
+  color:var(--light); user-select:none; overflow:auto;
+}
+.shell32 .win-desktop[hidden], .shell32 .win-icon[hidden] { display:none }
+.shell32 .win-icon {
+  display:flex; flex-direction:column; align-items:center; padding-top:2px; box-sizing:border-box;
+  width:74px; height:75px; outline:none; cursor:default; touch-action:none;
+}
+.shell32 .win-icon i, .shell32 .win-report[data-win-view=icons] td:first-child > i {
+  display:block; flex:none; width:32px; height:32px; margin:0 0 4px;
+  --win-icon-image:var(--large-icon);
+  background:var(--win-icon-image) center / contain no-repeat;
+}
+.shell32 .win-icon span, .shell32 .win-report[data-win-view=icons] .win-icon-name {
+  max-width:72px; width:calc-size(max-content,round(up,size,2px)); padding:0 1px; text-align:left; line-height:13px;
+  display:-webkit-box; -webkit-box-orient:vertical; -webkit-line-clamp:2; overflow:hidden;
+  overflow-wrap:anywhere; white-space:normal;
+}
+.shell32:is([data-win-theme=xp-classic],[data-win-theme="server-2003"]) .win-desktop:not([data-sorted]) .win-icon[data-icon=bin] {
+  position:absolute; right:4px; bottom:10px;
+}
+.shell32 .win-icon[aria-selected=true] span { background:var(--selected) }
+.shell32 .win-icon:focus span, .shell32 .win-report:is([data-win-view=icons],[data-win-view=small],[data-win-view=list]) tr:focus .win-icon-name {
+  outline:1px dotted currentColor; outline-offset:-1px;
+}
+/* Tint the same drawing that the current view uses, including transparent edges. */
+.shell32 .win-icon[aria-selected=true] i,
+.shell32 .win-report[data-win-view=icons] tr[aria-selected=true] td:first-child > i,
+.shell32 .win-report tr[aria-selected=true] td:first-child > :is(.win-document,.win-folder,.win-folder-open,.win-computer) {
+  position:relative;
+  &::after {
+    content:""; position:absolute; inset:0; background:var(--selected); opacity:.5;
+    mask:var(--win-icon-image) center / contain no-repeat;
+  }
+}
+.shell32 :where(.win-computer,.win-large-computer) { --large-icon:url("./win-shell.svg#pc") }
+.shell32 .win-large-documents { --large-icon:url("./win-shell.svg#docs") }
+.shell32 .win-large-network { --large-icon:url("./win-shell.svg#network") }
+.shell32 .win-large-bin { --large-icon:url("./win-shell.svg#bin") }
+.shell32 .win-large-briefcase { --large-icon:url("./win-shell.svg#briefcase") }
+.shell32 :where(.win-folder,.win-folder-open,.win-large-folder) { --large-icon:url("./win-shell.svg#folder") }
+.shell32 :where(.win-document,.win-large-text) { --large-icon:url("./win-shell.svg#text") }
+.shell32 .win-large-example {
+  --win-document-icon:url("./win-shell.svg#example-16"); --large-icon:url("./win-shell.svg#example");
+}
+.shell32 .win-large-css {
+  --win-document-icon:url("./win-shell.svg#css-16"); --large-icon:url("./win-shell.svg#css");
+}
+.shell32 .win-large-js {
+  --win-document-icon:url("./win-shell.svg#js-16"); --large-icon:url("./win-shell.svg#js");
+}
+.shell32[data-win-theme=nt],
+.shell32:where(:not([data-win-theme]):has(select.win-theme > option[value=nt]:checked)) {
+  & :where(.win-computer,.win-large-computer) { --large-icon:url("./win-shell.svg#nt-pc") }
+}
+.shell32[data-win-theme=me],
+.shell32:where(:not([data-win-theme]):has(select.win-theme > option[value=me]:checked)) {
+  & :where(.win-computer,.win-large-computer) { --large-icon:url("./win-shell.svg#me-pc") }
+  & .win-large-bin { --large-icon:url("./win-shell.svg#me-bin") }
+}
+.shell32:is([data-win-theme=xp-classic],[data-win-theme="server-2003"]),
+.shell32:where(:not([data-win-theme]):has(select.win-theme > option:is([value=xp-classic],[value=server-2003]):checked)) {
+  & :where(.win-computer,.win-large-computer) { --large-icon:var(--win-computer-icon) }
+  & .win-large-documents { --large-icon:url("./win-shell.svg#xp-docs") }
+  & :where(.win-folder,.win-folder-open,.win-large-folder) { --large-icon:url("./win-shell.svg#xp-folder") }
+  & .win-large-bin { --large-icon:url("./win-icons.svg#recycle") }
+  & :where(.win-document,.win-large-text) { --large-icon:url("./win-shell.svg#xp-text") }
+  & .win-large-example {
+    --win-document-icon:url("./win-shell.svg#xp-example-16"); --large-icon:url("./win-shell.svg#xp-example");
+  }
+  & .win-large-css {
+    --win-document-icon:url("./win-shell.svg#xp-css-16"); --large-icon:url("./win-shell.svg#xp-css");
+  }
+  & .win-large-js {
+    --win-document-icon:url("./win-shell.svg#xp-js-16"); --large-icon:url("./win-shell.svg#xp-js");
+  }
+}
+
+/* The same rows and selected items remain mounted in all four folder views. */
+.shell32 .win-report:is([data-win-view=icons],[data-win-view=small],[data-win-view=list]) {
+  & table { display:block; width:100%; min-width:0; height:100% }
+  & thead, & td:not(:first-child) { display:none }
+  & tbody { display:grid; align-content:start; grid-template-columns:repeat(auto-fill,148px); grid-auto-rows:17px }
+  & tbody tr { display:block; outline:0; color:var(--win-text); background:transparent; min-width:0 }
+  & td:first-child { display:flex; align-items:center; gap:0; padding:0 1px; height:100% }
+  & td:first-child > i { margin:0; align-self:flex-start }
+  & .win-icon-name { padding:1px 2px; overflow:hidden; text-overflow:ellipsis }
+  & .win-icon-name::after { content:attr(data-extension) }
+  & tr[aria-selected=true] .win-icon-name { background:var(--face) }
+  &:is(:focus-within,:has([data-win-context])) tr[aria-selected=true] .win-icon-name {
+    background:var(--selected); color:var(--light);
+  }
+}
+.shell32 .win-report[data-win-view=icons] {
+  & tbody { grid-template-columns:repeat(auto-fill,75px); grid-auto-rows:75px }
+  & td:first-child { width:74px; flex-direction:column; padding:2px 0 0 }
+  & td:first-child > i { align-self:center; margin-bottom:4px }
+  & .win-icon-name { padding-block:0 }
+}
+.shell32 .win-report:not([data-win-view]) .win-icon-name,
+.shell32 .win-report[data-win-view=details] .win-icon-name {
+  display:inline-block; vertical-align:top; line-height:17px;
+}
+.shell32 .win-report[data-win-view=list] tbody {
+  height:100%; grid-auto-flow:column; grid-template-rows:repeat(auto-fill,17px);
+  grid-template-columns:none; grid-auto-columns:148px;
+}
+
+.shell32 .win-start {
+  display:flex; align-items:center; flex:none; gap:2px; font-weight:bold; cursor:default;
+  box-sizing:border-box; width:54px; height:22px; padding:2px 3px 2px 4px;
+}
+.shell32 .win-start i {
+  display:block; width:16px; height:16px; background:url("./win-shell.svg#flag") 0 0 / 32px 32px no-repeat;
+}
+.shell32 .win-start[aria-expanded=true] {
+  box-shadow:var(--sunken); padding:3px 2px 1px 5px; outline:1px dotted currentColor; outline-offset:-4px;
+}
+.shell32:is([data-win-theme=xp-classic],[data-win-theme="server-2003"]) .win-start {
+  width:52px; padding-left:2px;
+  & i { align-self:flex-start; background-image:url("./win-shell.svg#xp-flag") }
+  &[aria-expanded=true] { padding-left:3px }
+}
+.shell32 .win-start-menu {
+  --start-width:194px; --start-row:32px; --stripe:21px;
+  display:flex; box-sizing:border-box; padding:3px; background:var(--face); box-shadow:var(--win-frame);
+  width:min(100vw,var(--start-width)); color:var(--win-text); user-select:none;
+}
+.shell32[data-win-theme=nt] .win-start-menu { --start-width:164px }
+.shell32 .win-start-banner {
+  flex:0 0 var(--stripe); display:flex; flex-direction:row; align-items:center;
+  writing-mode:vertical-rl; transform:rotate(180deg); color:white; white-space:nowrap;
+  background:linear-gradient(#00f,#000080 55%,#000); font:17px/21px Arial,sans-serif;
+  letter-spacing:-.8px; padding:4px 0; box-sizing:border-box;
+}
+.shell32[data-win-theme="98"] .win-start-banner { --brand:url("./win-banners.svg#win98") }
+.shell32[data-win-theme=me] .win-start-banner { --brand:url("./win-banners.svg#me"); font-size:16px }
+.shell32[data-win-theme=nt] .win-start-banner { --brand:url("./win-banners.svg#nt") }
+@media (min-height:401px) {
+  .shell32:is([data-win-theme="98"],[data-win-theme=nt],[data-win-theme=me]) .win-start-banner {
+    color:transparent; transform:none; font-size:0;
+    background:var(--brand) left bottom / 21px 336px no-repeat #000080;
+  }
+}
+.shell32[data-win-theme=xp-classic] .win-start-banner { background:linear-gradient(#3275be,#18458b) }
+.shell32 .win-start-menu > .items {
+  flex:1; min-width:0; box-shadow:none; padding:0; max-height:none; width:auto;
+  & > button, & > details > summary {
+    padding:0 17px 0 43px; height:var(--start-row); min-height:0;
+  }
+  & > hr { margin:3px 2px }
+  & > button > span > i, & > details > summary > span > i {
+    position:absolute; display:block; width:24px; height:24px; left:6px; top:calc(50% - 12px);
+    background-position:0 0; background-size:32px 32px; background-repeat:no-repeat;
+  }
+  & > button > span > i:is(.win-computer,.win-folder,.win-document),
+  & > details > summary > span > i:is(.win-computer,.win-folder,.win-document) { background-size:contain }
+}
+.shell32 .win-start-menu .items .items {
+  & > button, & > details > summary { min-height:20px; padding-left:24px }
+  & i { position:absolute; width:16px; height:16px; left:3px; top:2px }
+}
+.shell32[data-win-theme=nt] .win-start-menu > .items > :is(button,details) i { left:10px }
+.shell32:is([data-win-theme=nt],[data-win-theme=me]) .win-start-menu > .items > hr { margin-bottom:4px }
+.shell32 .win-start-menu > .items > button > span > .start-update {
+  width:32px; height:32px; left:2px; top:1px;
+}
+.shell32 .win-start-menu[data-panels] {
+  display:grid; width:380px; height:404px; grid-template-columns:190px 184px;
+  grid-template-rows:40px 324px 34px;
+  & .win-start-banner {
+    grid-column:1/-1; background:linear-gradient(to right,var(--win-caption-start),var(--win-caption-end));
+    transform:none; writing-mode:horizontal-tb; padding:0 9px; font:italic bold 20px/24px Arial,sans-serif;
+  }
+  & > .items { padding-top:2px }
+  & > .items:has(> details[open]) { z-index:3 }
+  & > .items:nth-child(2) {
+    box-shadow:inset -1px 0 var(--shade); padding-right:4px; display:flex; flex-direction:column;
+    & > button { height:40px; padding-left:42px }
+    & > button:first-child { font-weight:bold }
+    & > hr:last-of-type { margin-top:auto }
+    & > details > summary::after { right:auto; left:114px }
+  }
+  & > .items:nth-child(3) {
+    box-shadow:inset 1px 0 var(--light); padding-left:2px;
+    & > button, & > details > summary { padding-left:34px }
+    & > button:first-child { font-weight:bold }
+  }
+  & > .items:last-child {
+    grid-column:1/-1; display:flex; justify-content:flex-end; align-items:center;
+    box-shadow:inset 0 1px var(--shade),inset 0 2px var(--light);
+    & > button { width:auto; padding:0 6px 0 33px }
+  }
+}
+@media (max-height:400px) {
+  .shell32 .win-start-menu:not([data-panels]) {
+    --start-row:clamp(14px,round(down,(100dvh - 64px) / 10,1px),30px);
+    & > .items > button:has(.start-update) { height:var(--start-row) }
+    & > .items > :is(button,details) span > i { zoom:.6; left:15px }
+    & .win-start-banner { font-size:clamp(9px,4vh,16px) }
+  }
+}
+.start-update { background-image:url("./win-shell.svg#update") }
+.start-programs { background-image:url("./win-shell.svg#programs") }
+.start-favorites { background-image:url("./win-shell.svg#favorites") }
+.start-documents { background-image:url("./win-shell.svg#documents") }
+.start-settings { background-image:url("./win-shell.svg#settings") }
+.start-find { background-image:url("./win-shell.svg#find") }
+.start-help { background-image:url("./win-shell.svg#help") }
+.start-run { background-image:url("./win-shell.svg#run") }
+.start-logoff { background-image:url("./win-shell.svg#logoff") }
+.start-shutdown { background-image:url("./win-shell.svg#shutdown") }
+.shell32[data-win-theme=me] .start-find { background-image:url("./win-shell.svg#me-find") }
+.shell32[data-win-theme=nt] .start-run { background-image:url("./win-shell.svg#nt-run") }
+.shell32:is([data-win-theme=xp-classic],[data-win-theme="server-2003"]) {
+  & .start-find { background-image:url("./win-shell.svg#xp-search") }
+  & .start-help { background-image:url("./win-shell.svg#xp-help") }
+  & .start-settings { background-image:url("./win-shell.svg#xp-settings") }
+  & .start-run { background-image:url("./win-shell.svg#xp-run") }
+  & .start-logoff { background-image:url("./win-shell.svg#xp-logoff") }
+  & .start-shutdown { background-image:url("./win-shell.svg#xp-shutdown") }
+  & .start-printer { background-image:url("./win-shell.svg#xp-printer") }
+  & .start-admin { background-image:url("./win-shell.svg#xp-admin") }
+}
